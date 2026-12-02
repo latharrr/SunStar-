@@ -190,14 +190,6 @@ export const products = [
     ask: ['Platform size', 'Power & battery backup'],
   },
   {
-    slug: 'ss-fs500', model: 'SS-FS500', wm: 'FS500', name: 'SS-FS500 Industrial Floor Scale', cat: 'platform-scales',
-    img: null /* client: current photo wrong, replacement coming */, plate: 'bg-cream',
-    line: 'Low floor platform for pallets, drums and bulk goods.',
-    desc: 'Heavy-duty industrial floor scale with a diamond-plate platform designed for high-capacity weighing, with a separate indicator unit.',
-    specs: [['Capacity', '500 / 1000 / 2000 kg'], ['Accuracy', '± 50 g'], ['Platform', 'MS checkered plate'], ['Build', 'Heavy-duty'], ['Indicator', 'Separate unit']],
-    ask: ['Platform size', 'Power'],
-  },
-  {
     slug: 'ssp-50', model: 'SSP-50', wm: 'SSP-50', name: 'SSP-50 Platform Scale, Stainless Top', cat: 'platform-scales',
     img: { file: 'ssp-50', w: 520, h: 950 }, plate: 'bg-cream',
     line: 'Stainless platform, backrest and a raised indicator for parcels and sacks.',

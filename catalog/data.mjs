@@ -19,7 +19,6 @@ export const site = {
 
 export const categories = [
   { id: 'platform', name: 'Industrial Platform' },
-  { id: 'floor', name: 'Floor' },
   { id: 'tabletop', name: 'Tabletop' },
   { id: 'price', name: 'Price computing' },
   { id: 'precision', name: 'Precision' },
@@ -38,11 +37,6 @@ export const products = [
     desc: 'Platform scale with a stainless steel top, tubular backrest and raised digital indicator. Ideal for parcels, sacks and dispatch counters.',
     capacity: '50 kg (min 100 g)', accuracy: 'e = 5 g',
     features: ['Stainless steel platform', 'Raised indicator', 'Backrest frame'] },
-  { id: 'ss-fs500', model: 'SS-FS500', cat: 'floor', pill: 'Floor scale', from: 'base44',
-    name: 'Industrial Floor Scale', img: 'ss-fs500',
-    desc: 'Heavy-duty industrial floor scale with a diamond-plate platform designed for high-capacity weighing of pallets, drums and bulk goods.',
-    capacity: '500 kg / 1000 kg / 2000 kg', accuracy: '± 50 g',
-    features: ['MS checkered plate', 'Heavy-duty construction', 'Separate indicator unit'] },
   { id: 'ss-30', model: 'SS-30', cat: 'tabletop', pill: 'Tabletop scale', from: 'label',
     name: 'Digital Tabletop Scale', img: 'ss-30',
     desc: 'Compact tabletop scale with a stainless steel pan and a bright red LED display. Memory keys cover everyday counter weighing.',

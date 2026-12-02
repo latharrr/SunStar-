@@ -66,8 +66,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunstar Product Catalog — Platform, Floor, Crane, Precision &amp; Livestock Scales</title>
-<meta name="description" content="Sunstar weighing instruments: platform, floor, tabletop, price computing, precision, crane and livestock scales. Capacity and accuracy for every model. Price on WhatsApp.">
+<title>Sunstar Product Catalog — Platform, Crane, Precision &amp; Livestock Scales</title>
+<meta name="description" content="Sunstar weighing instruments: platform, tabletop, price computing, precision, crane and livestock scales. Capacity and accuracy for every model. Price on WhatsApp.">
 <meta name="theme-color" content="#1E3A8A">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta property="og:title" content="Sunstar Product Catalog">

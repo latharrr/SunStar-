@@ -364,7 +364,7 @@ const PLATE_TONE = { 'bg-cream': 'tone-plain', 'bg-soft': 'tone-plain', 'bg-char
 // HOME: logo + company details first (no product), then products, then photos
 const STRIP = [
   ['tabletop-scales', 'Tabletop', 'ss-30'], ['price-computing-scales', 'Price computing', 'sst-30'], ['platform-scales', 'Platform', 'ss-pf100'],
-  ['platform-scales', 'Floor', 'ss-fs500'], ['special-scales', 'Crane', 'ss-cs1000'], ['jewellery-scales', 'Precision', null],
+  ['special-scales', 'Crane', 'ss-cs1000'], ['jewellery-scales', 'Precision', null],
   ['special-scales', 'Livestock', null], ['weighbridges', 'Weighbridges', null],
 ];
 page({
@@ -414,7 +414,6 @@ page({
       ['price-computing-scales', 'sst-30', 'Price Computing Scale', 'Up to 30 kg'],
       ['platform-scales', 'ssp-50', 'Platform Scale', '50 – 500 kg'],
       ['products/kissan-platform', 'kissan-platform', 'Kisan Platform Scale', '100 – 500 kg'],
-      ['products/ss-fs500', 'ss-fs500', 'Industrial Floor Scale', '1 – 5 tonnes'],
       ['products/ss-cs1000', 'ss-cs1000', 'Crane Scale', '500 kg – 5 tonnes'],
     ].map(([u, sl, n, cap]) => { const p = prodBy[sl]; return `<li><a href="${r}${u}/"><span class="range-cards__img">${p.img ? `<img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async">` : `<span class="range-cards__ph"><img src="${r}assets/sunstar-seal.webp" alt="" width="64" height="64" loading="lazy">Photo coming soon</span>`}</span><strong>${n}</strong><span class="range-cards__cap">${cap}</span><span class="range-cards__go">View specifications${ic('arrow', 'ic ic--xs')}</span></a></li>`; }).join('\n    ')}
   </ul>
