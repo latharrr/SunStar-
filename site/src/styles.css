@@ -993,3 +993,27 @@ html.js:not(.no-motion) [data-stagger].is-done > * { transition-delay: 0s !impor
 @media (max-width: 560px) { .ind.ind--4 { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .founder__grid { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .founder__photo { order: -1; max-width: 340px; } .founder { padding-top: 32px; } .founder__copy { padding-bottom: clamp(40px,8vw,64px); } }
+
+/* about intro */
+.about-x { padding-top: clamp(40px, 6vw, 80px); }
+.about-x__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: start; }
+.about-x__head { position: sticky; top: 110px; }
+.about-x__head h1 { font-family: var(--display); font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -.03em; color: var(--ink-d); margin: 18px 0 16px; }
+.about-x__tag { font-size: clamp(18px, 1.8vw, 22px); font-weight: 600; color: var(--red-x); margin: 0; max-width: 24ch; line-height: 1.35; }
+.about-x__copy p { font-size: 17px; line-height: 1.75; color: #3F4759; margin: 0 0 18px; max-width: 62ch; }
+.about-x__copy .about-x__sign { margin-top: 28px; padding-left: 18px; border-left: 3px solid var(--red-x); font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--ink-d); }
+.founder__grid { grid-template-columns: .95fr 1.05fr; }
+.founder__photo { align-self: end; }
+@media (max-width: 860px) { .about-x__grid { grid-template-columns: 1fr; } .about-x__head { position: static; } }
+@media (min-width: 861px) {
+  .founder__grid { align-items: stretch; grid-template-columns: 1fr 1fr; }
+  .founder__photo { align-self: stretch; display: flex; align-items: flex-end; min-height: 100%; }
+  .founder__photo img { width: 100%; height: 92%; object-fit: cover; object-position: 50% 0; }
+  .founder__photo::before { inset: 10% 0 0; }
+}
+@media (min-width: 861px) { .founder__photo img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); } }
+@media (max-width: 860px) {
+  .founder__grid { grid-template-columns: 1fr; }
+  .founder__photo { order: -1; max-width: 340px; margin: 0 auto; }
+  .founder__photo img { height: auto; }
+}

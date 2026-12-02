@@ -10,7 +10,7 @@ export const site = {
   domain: 'https://www.sunstarscales.com', // TODO: confirm www vs apex once DNS is set
   tagline: 'Digital weighing scales, platform scales, crane scales and load cells, made and serviced in Bahadurgarh, Haryana since 1996.',
   founded: 1996,
-  founder: 'Surender Kumar Dhayal', // Managing Director (TradeIndia / Justdial listing)
+  founder: 'Surender Kumar Dhayal', // Founder & CEO (confirmed by client)
   phoneDisplay: '093553 49600',
   phoneE164: '+919355349600', // TODO: confirm this is the number for website enquiries (bot will use a new number)
   whatsappNumber: '919355349600',

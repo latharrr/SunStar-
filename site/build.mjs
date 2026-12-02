@@ -615,51 +615,56 @@ ${closing()}`,
 page({
   path: 'about/',
   title: 'About Sunstar: Weighing Machine Manufacturer Since 1996',
-  desc: `Sunstar Systems has manufactured and serviced weighing scales in Bahadurgarh, Haryana since ${site.founded}. Led by Managing Director ${site.founder}.`,
+  desc: `Sunstar Systems has 30+ years of experience manufacturing digital weighing scales and industrial weighing solutions in Bahadurgarh, Haryana. Founded and led by CEO ${site.founder}.`,
   crumbs: [{ name: 'About', path: 'about/' }],
-  showCrumbs: false,
   body: (r) => `
-<h1 class="sr-only">About Sunstar Systems</h1>
+<section class="band about-x" aria-labelledby="about-title">
+  <div class="wrap about-x__grid">
+    <header class="about-x__head" data-reveal>
+      <p class="pill pill--light">${ic('shield', 'ic ic--xs')}Since ${site.founded}</p>
+      <h1 id="about-title">About Sunstar Systems</h1>
+      <p class="about-x__tag">Precision in Measurement. Trust in Every Product.</p>
+    </header>
+    <div class="about-x__copy" data-reveal>
+      <p>Sunstar Systems is an established weighing solutions company with over 30 years of experience in the weighing industry. Built on a foundation of quality, reliability and customer trust, we specialize in manufacturing and supplying a wide range of digital weighing scales and industrial weighing solutions.</p>
+      <p>Our product range includes tabletop weighing scales, platform scales, industrial weighing machines, chicken weighing scales, mini scales and customized weighing solutions designed to meet diverse business requirements.</p>
+      <p>At Sunstar Systems, we believe that accurate measurement is the foundation of better business decisions. That is why we focus on delivering dependable products, consistent performance and practical solutions that meet the needs of retailers, wholesalers, manufacturers and industrial businesses.</p>
+      <p>With a commitment to continuous improvement, product innovation and customer satisfaction, we aim to build long-term relationships and expand our presence across India and international markets.</p>
+      <p class="about-x__sign">Sunstar Systems – A Legacy of Trust, Built on Precision.</p>
+    </div>
+  </div>
+</section>
 <section class="band founder" aria-labelledby="founder-title">
   <div class="wrap founder__grid">
+    <figure class="founder__photo" data-reveal>
+      <img src="${r}assets/founder.webp" srcset="${r}assets/founder-560.webp 560w, ${r}assets/founder.webp 1000w" sizes="(max-width: 860px) 90vw, 46vw" width="1000" height="914" alt="Mr. ${esc(site.founder)}, Founder and CEO of Sunstar Systems" loading="lazy" decoding="async">
+    </figure>
     <div class="founder__copy" data-reveal>
-      <p class="pill pill--dark">${ic('users', 'ic ic--xs')}Leadership</p>
-      <h2 id="founder-title">${esc(site.founder)}</h2>
-      <p class="founder__role">Managing Director, Sunstar Systems</p>
-      <p>${esc(site.founder)} has led Sunstar Systems from Bahadurgarh since ${site.founded}. What started as a local scale business is now a manufacturer supplying weighing machines to retailers, factories and well-known brands across India, with dealers in Jammu and Rajasthan.</p>
-      <p>His approach is simple and has not changed in ${new Date().getFullYear() - site.founded} years: a weighing machine is a tool people trust with their money, so it must read correctly every time. That is why every Sunstar scale is assembled, tested and calibrated in our own workshop before it leaves, and why the same team is there for service and spare parts years later.</p>
-      <p>He believes long-term relationships matter more than a single sale. Customers get an honest recommendation for the capacity they actually need, a fair price, and support long after the invoice.</p>
+      <p class="pill pill--dark">${ic('users', 'ic ic--xs')}A message from our Founder &amp; CEO</p>
+      <h2 id="founder-title">Mr. ${esc(site.founder)}</h2>
+      <p class="founder__role">Founder &amp; CEO, Sunstar Systems</p>
+      <p>With a vision to make reliable and quality weighing solutions accessible to businesses, Mr. ${esc(site.founder)} has dedicated his efforts to building Sunstar Systems into a trusted name in the weighing industry.</p>
+      <p>His business philosophy is rooted in three fundamental principles: quality products, honest business relationships and customer satisfaction.</p>
+      <p>He believes that a successful company is not built merely by selling products, but by earning the trust of customers and standing behind the solutions it provides.</p>
+      <p>Under his leadership, Sunstar Systems continues to strengthen its manufacturing capabilities, improve product quality, explore new technologies and expand into new markets.</p>
+      <p>His vision is to establish Sunstar Systems as a recognized weighing solutions brand in India and across international markets.</p>
       <ul class="founder__stats">
         <li><strong>${site.founded}</strong><span>Started in Bahadurgarh</span></li>
-        <li><strong>${new Date().getFullYear() - site.founded}+</strong><span>Years in weighing</span></li>
+        <li><strong>30+</strong><span>Years in weighing</span></li>
         <li><strong>All India</strong><span>Supply and dealer network</span></li>
       </ul>
     </div>
-    <figure class="founder__photo" data-reveal>
-      <img src="${r}assets/founder.webp" srcset="${r}assets/founder-560.webp 560w, ${r}assets/founder.webp 1000w" sizes="(max-width: 860px) 90vw, 46vw" width="1000" height="914" alt="${esc(site.founder)}, Managing Director of Sunstar Systems" loading="eager" decoding="async">
-    </figure>
-  </div>
-</section>
-<section class="band" aria-labelledby="values-title">
-  <div class="wrap">
-    <header class="sec__head" data-reveal><p class="pill pill--light">${ic('shield', 'ic ic--xs')}How we work</p><h2 id="values-title">The principles behind every scale</h2><p>Four ideas guide how Sunstar makes, sells and services weighing machines.</p></header>
-    <ul class="values" data-stagger>
-      <li><span class="chip-ic">${ic('check')}</span><h3>Accuracy first</h3><p>Every scale is calibrated with standard test weights before dispatch. A reading has to be right, not nearly right.</p></li>
-      <li><span class="chip-ic">${ic('layers')}</span><h3>Built to last</h3><p>Stainless steel pans, MS checker-plate platforms and sealed electronics made for Indian shops, mandis and factory floors.</p></li>
-      <li><span class="chip-ic">${ic('hand')}</span><h3>Honest advice, fair price</h3><p>We recommend the capacity and model you actually need, and share today's price openly on WhatsApp.</p></li>
-      <li><span class="chip-ic">${ic('tools')}</span><h3>Service after the sale</h3><p>Repairs, recalibration and spare parts from the same people who built your scale.</p></li>
-    </ul>
   </div>
 </section>
 <section class="band band--soft" aria-labelledby="facts-title">
   <div class="wrap about">
     <div>
       <h2 class="h2" id="facts-title">Company at a glance</h2>
-      <p class="about__lede">From a single shop near Metro Pillar 804 to a manufacturer trusted by brands such as Surya Roshni, Parle-G and Relaxo, Sunstar has grown by doing one thing well: weighing.</p>
+      <p class="about__lede">Trusted by brands such as Surya Roshni, Parle-G and Relaxo, with dealers in Jammu and Rajasthan and supply across India.</p>
     </div>
     <table class="specs specs--facts">
       <tr><th scope="row">Established</th><td>${site.founded}</td></tr>
-      <tr><th scope="row">Managing Director</th><td>${esc(site.founder)}</td></tr>
+      <tr><th scope="row">Founder &amp; CEO</th><td>Mr. ${esc(site.founder)}</td></tr>
       <tr><th scope="row">Location</th><td>${esc(a.city)}, ${esc(a.region)}</td></tr>
       <tr><th scope="row">Supply</th><td>All India, with dealers in Jammu and Rajasthan</td></tr>
       <tr><th scope="row">Rating</th><td>${site.rating.value} out of 5 on ${site.rating.source} (${site.rating.count} ratings)</td></tr>
