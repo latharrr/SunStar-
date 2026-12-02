@@ -127,7 +127,7 @@ export const categories = [
 export const products = [
   {
     slug: 'ss-30', model: 'SS-30', wm: 'SS-30', name: 'SS-30 Digital Tabletop Scale', cat: 'tabletop-scales',
-    img: { file: 'ss-30', w: 1235, h: 763 }, plate: 'bg-cream',
+    img: { file: 'ss-30', w: 933, h: 668 }, plate: 'bg-cream',
     line: 'Glossy red body, stainless steel pan and a large red LED readout.',
     desc: 'A compact digital tabletop scale with a stainless steel pan and a bright red LED display. Memory keys (M+, MR+) and a mode key cover everyday counter weighing.',
     specs: [['Capacity', '30 kg'], ['Minimum', '100 g'], ['Readability (e)', '2 g'], ['Pan', 'Stainless steel'], ['Display', 'Red LED'], ['Keys', 'Zero/Tare, M+, MR+, Mode']],
@@ -135,7 +135,7 @@ export const products = [
   },
   {
     slug: 'stainless-tabletop', model: null, wm: 'Steel', name: 'Stainless Steel Tabletop Scale', cat: 'tabletop-scales',
-    img: { file: 'stainless-tabletop', w: 1074, h: 765 }, plate: 'bg-charcoal',
+    img: { file: 'stainless-tabletop', w: 906, h: 692 }, plate: 'bg-charcoal',
     line: 'Stainless steel from pan to body, built for counters that are washed down.',
     desc: 'An all-stainless digital weighing scale for wet and busy counters: meat, fish, dairy and sweet shops. Runs on AC or DC.',
     specs: [['Body', 'Stainless steel'], ['Pan', 'Stainless steel'], ['Display', 'LED'], ['Power', 'AC / DC'], ['Keys', 'Zero/Tare, M+, MR, Mode']],
@@ -151,7 +151,7 @@ export const products = [
   },
   {
     slug: 'electronic-tabletop', model: null, wm: '30 kg', name: 'Electronic Tabletop Scale', cat: 'tabletop-scales',
-    img: { file: 'electronic-tabletop', w: 1101, h: 753 }, plate: 'bg-cream',
+    img: { file: 'electronic-tabletop', w: 866, h: 588 }, plate: 'bg-cream',
     line: 'Navy pan, green front panel, Made in India.',
     desc: 'An electronic weighing scale with a large covered pan and a green front panel. Zero/Tare, memory and calibration keys.',
     specs: [['Capacity', '30 kg'], ['Minimum', '100 g'], ['Readability (e)', '2 g'], ['Display', 'LED'], ['Keys', 'Zero/Tare, M+, MR, Cal/Mode']],
@@ -159,7 +159,7 @@ export const products = [
   },
   {
     slug: 'compact-tabletop', model: null, wm: 'Digital', name: 'Compact Digital Weighing Scale', cat: 'tabletop-scales',
-    img: { file: 'compact-tabletop', w: 1008, h: 865 }, plate: 'bg-soft',
+    img: { file: 'compact-tabletop', w: 823, h: 701 }, plate: 'bg-soft',
     line: 'Textured ABS pan and a simple four-key panel.',
     desc: 'A light, compact digital weighing scale with a textured pan and four keys: Mode/Cal, Shift, Up and Tare/Zero.',
     specs: [['Pan', 'Textured ABS'], ['Display', 'LED'], ['Keys', 'Mode/Cal, Shift, Up, Tare/Zero']],
@@ -167,7 +167,7 @@ export const products = [
   },
   {
     slug: 'sst-30', model: 'SST-30', wm: 'SST-30', name: 'SST-30 Price Computing Scale with Pole Display', cat: 'price-computing-scales',
-    img: { file: 'sst-30', w: 928, h: 1196 }, plate: 'bg-orange',
+    img: { file: 'sst-30', w: 695, h: 942 }, plate: 'bg-orange',
     line: 'Raised pole display so the customer reads the same number you do.',
     desc: 'A multifunction scale with a stainless steel pan and a raised pole display facing the customer. Made for retail counters that weigh and bill all day.',
     specs: [['Capacity', '30 kg'], ['Also available', 'SST-15, 15 kg'], ['Minimum', '100 g'], ['Readability (e)', '2 g'], ['Platter size', '250 × 350 mm'], ['Pan', 'Stainless steel'], ['Display', 'Front + pole LED']],
@@ -175,7 +175,7 @@ export const products = [
   },
   {
     slug: 'ss-pf100', model: 'SS-PF100', wm: 'PF100', name: 'SS-PF100 Platform Weighing Scale', cat: 'platform-scales',
-    img: { file: 'platform-diamond', w: 874, h: 1369 }, plate: 'bg-charcoal',
+    img: { file: 'platform-diamond', w: 671, h: 974 }, plate: 'bg-charcoal',
     line: 'Diamond-plate steel platform with a handle frame, for loading bays and sacks that arrive by the hundred.',
     desc: 'Heavy-duty digital multifunction weighing scale with a robust steel platform and ergonomic handle frame. Rechargeable battery, tare and auto power-off.',
     specs: [['Capacity', '100 / 200 / 300 kg'], ['Accuracy', '± 10 g'], ['Platform size', '600 × 600 mm'], ['Platform', 'MS diamond plate'], ['Frame', 'Tubular steel handle'], ['Power', 'Rechargeable battery'], ['Functions', 'Tare, auto power-off']],
@@ -183,7 +183,7 @@ export const products = [
   },
   {
     slug: 'kissan-platform', model: 'Kissan', wm: 'Kissan', name: 'Kissan Model Platform Scale', cat: 'platform-scales',
-    img: { file: 'kissan-platform', w: 733, h: 950 }, plate: 'bg-charcoal',
+    img: { file: 'kissan-platform', w: 699, h: 888 }, plate: 'bg-charcoal',
     line: 'Compact diamond-plate platform with a handle, built for mandis, godowns and farm produce.',
     desc: 'The Kissan model is a compact platform scale with a black diamond-plate top, tubular handle frame and a bright green LED display. Adjustable feet keep it level on shop and godown floors.',
     specs: [['Capacity', '100 – 500 kg'], ['Platform', 'MS diamond plate, black'], ['Frame', 'Tubular steel handle'], ['Display', 'Green LED'], ['Keys', 'M+, MR, Mode, Zero'], ['Feet', 'Adjustable']],
@@ -199,7 +199,7 @@ export const products = [
   },
   {
     slug: 'ssp-50', model: 'SSP-50', wm: 'SSP-50', name: 'SSP-50 Platform Scale, Stainless Top', cat: 'platform-scales',
-    img: { file: 'ssp-50', w: 742, h: 1456 }, plate: 'bg-cream',
+    img: { file: 'ssp-50', w: 520, h: 950 }, plate: 'bg-cream',
     line: 'Stainless platform, backrest and a raised indicator for parcels and sacks.',
     desc: 'A platform scale with a stainless steel top, tubular backrest and raised digital indicator. Ideal for parcels, sacks and dispatch.',
     specs: [['Capacity', '50 kg'], ['Minimum', '100 g'], ['Readability (e)', '5 g'], ['Platform', 'Stainless steel (SS)'], ['Platform size', '300 × 300 mm (12 in)'], ['Indicator', 'Raised LED']],
@@ -207,7 +207,7 @@ export const products = [
   },
   {
     slug: 'ss-cs1000', model: 'SS-CS1000', wm: 'CS1000', name: 'SS-CS1000 OCS Electronic Crane Scale', cat: 'special-scales',
-    img: { file: 'ss-cs1000-orange', w: 622, h: 1314 }, plate: 'bg-cream',
+    img: { file: 'ss-cs1000-orange', w: 488, h: 1080 }, plate: 'bg-cream',
     line: 'Hangs from the hook, reads on a bright LED display.',
     desc: 'Rugged electronic crane scale with a bright green LED display for overhead weighing in factories, stores and loading areas. Rechargeable, with tare on the unit.',
     specs: [['Capacity', '1000 / 3000 / 5000 kg'], ['Accuracy', '± 0.5 kg'], ['Display', 'Bright green LED'], ['Keys', 'LED/RIG mode, On/Off tare'], ['Power', 'Rechargeable battery'], ['Housing', 'Rugged metal, orange']],
@@ -231,7 +231,7 @@ export const products = [
   },
   {
     slug: 'jewellery-precision-scale', model: 'S-TT', wm: 'S-TT', name: 'S-TT Jewellery Precision Scale', cat: 'jewellery-scales',
-    img: { file: 'jewellery-stt', w: 1084, h: 1160 }, plate: 'bg-soft',
+    img: { file: 'jewellery-stt', w: 695, h: 771 }, plate: 'bg-soft',
     line: 'Bright green display and a stainless pan for gold, silver and gems.',
     desc: 'An electronic precision balance for jewellers and labs, with a round stainless pan, bright green LED display, spirit level, and piece counting. Weighs in grams, carats, ounces and pounds.',
     specs: [['Display', 'Green LED'], ['Units', 'g, ct, oz, lb'], ['Keys', 'Unit, Fun / PCS, Cal / Tare'], ['Levelling', 'Spirit level'], ['Power', 'Rechargeable battery']],
@@ -239,7 +239,7 @@ export const products = [
   },
   {
     slug: 'ss-eb200', model: 'SS-EB200', wm: 'EB200', name: 'SS-EB200 Electronic Precision Balance', cat: 'jewellery-scales',
-    img: { file: 'precision-balance', w: 792, h: 1415 }, plate: 'bg-soft',
+    img: { file: 'precision-balance', w: 566, h: 931 }, plate: 'bg-soft',
     line: 'Glass wind shield for readings to a thousandth of a gram.',
     desc: 'High-precision electronic analytical balance with a glass wind-shield enclosure for laboratories and jewellery. Weighs in g, tola and carat.',
     specs: [['Capacity', '200 / 300 / 500 g'], ['Accuracy', '± 0.001 g'], ['Enclosure', 'Glass wind shield, sliding doors'], ['Units', 'g, ct, oz, lb'], ['Keys', 'Fun, Cal, Unit, PCS, Tare'], ['Electronics', '24-bit, with spirit level']],
