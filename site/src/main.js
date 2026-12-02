@@ -22,7 +22,8 @@ document.querySelectorAll('form.enquiry').forEach((form) => form.addEventListene
   const lines = [form.dataset.intro || 'Hi Sunstar, enquiry from the website.'];
   [...form.elements].forEach((el) => {
     if (!el.name || !el.value.trim()) return;
-    const label = el.dataset.label || (el.closest('label')?.firstChild?.textContent || el.name).trim();
+    if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+    const label = el.type === 'radio' ? (el.closest('fieldset')?.querySelector('legend')?.textContent || el.name).trim() : (el.dataset.label || (el.closest('label')?.firstChild?.textContent || el.name).trim());
     lines.push(`${label}: ${el.value.trim()}`);
   });
   const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -236,4 +237,129 @@ document.querySelectorAll('[data-open-bot]').forEach((a) => a.addEventListener('
     let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
     mark();
   }
+})();
+
+
+// ---------- Language: Google Translate via googtrans cookie ----------
+(() => {
+  const sel = document.querySelector('[data-lang]');
+  if (!sel) return;
+  const cur = (document.cookie.match(/(?:^|; )googtrans=\/[^/]+\/([^;]+)/) || [])[1] || 'en';
+  sel.value = [...sel.options].some((o) => o.value === cur) ? cur : 'en';
+  const setCookie = (v) => {
+    const host = location.hostname, parts = host.split('.');
+    const doms = ['', host, parts.length > 2 ? '.' + parts.slice(-2).join('.') : '.' + host];
+    doms.forEach((d) => { document.cookie = `googtrans=${v ? '/en/' + v : ''}; path=/${d ? '; domain=' + d : ''}${v ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT'}`; });
+  };
+  sel.addEventListener('change', () => { if (sel.value === 'en') setCookie(''); else setCookie(sel.value); location.reload(); });
+  if (cur !== 'en') {
+    window.googleTranslateElementInit = () => new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'gt-el');
+    const el = document.createElement('div'); el.id = 'gt-el'; el.hidden = true; document.body.appendChild(el);
+    const s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; s.async = true; document.head.appendChild(s);
+    document.documentElement.lang = cur;
+  }
+})();
+
+// ---------- Chat panel stays above the mobile keyboard ----------
+(() => {
+  const vv = window.visualViewport, bot = document.querySelector('.bot');
+  if (!vv || !bot) return;
+  const fit = () => {
+    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    bot.style.setProperty('--kb', kb + 'px');
+    bot.style.setProperty('--vvh', vv.height + 'px');
+    bot.classList.toggle('kb-open', kb > 80);
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+  const input = bot.querySelector('#bot-in');
+  input && input.addEventListener('focus', () => setTimeout(() => { fit(); bot.querySelector('.bot__log')?.lastElementChild?.scrollIntoView({ block: 'end' }); }, 350));
+})();
+
+// ---------- Hero live weight readouts ----------
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = (el) => {
+    const t = +el.dataset.read, d = +el.dataset.dec, ro = el.closest('.readout');
+    ro.classList.remove('is-stable');
+    if (reduce) { el.textContent = t.toFixed(d); ro.classList.add('is-stable'); return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const jitter = k < 1 ? (Math.random() - .5) * t * 0.004 * (1 - k) : 0;
+      el.textContent = Math.max(0, t * e + jitter).toFixed(d);
+      if (k < 1) requestAnimationFrame(step); else ro.classList.add('is-stable');
+    };
+    el.textContent = (0).toFixed(d); requestAnimationFrame(step);
+  };
+  const slides = document.querySelectorAll('.hx');
+  if (!slides.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { const v = e.target.querySelector('[data-read]'); v && run(v); } }), { threshold: [.6] });
+  slides.forEach((s) => io.observe(s));
+})();
+
+// ---------- Clients: auto-scroll + drag/swipe ----------
+(() => {
+  document.querySelectorAll('[data-marq]').forEach((m) => {
+    m.classList.add('marq--js');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false, down = false, sx = 0, sl = 0, moved = false, resume;
+    const half = () => m.scrollWidth / 2;
+    const wrap = () => { const h = half(); if (m.scrollLeft >= h) m.scrollLeft -= h; else if (m.scrollLeft < 0) m.scrollLeft += h; };
+    let last = performance.now(), acc = 0;
+    const tick = (now) => { const dt = now - last; last = now; if (!paused && !down && !reduce) { acc += dt * 0.045; const px = Math.floor(acc); if (px) { m.scrollLeft += px; acc -= px; wrap(); } } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    const pause = () => { paused = true; clearTimeout(resume); };
+    const later = () => { clearTimeout(resume); resume = setTimeout(() => { paused = false; }, 2500); };
+    m.addEventListener('mouseenter', pause); m.addEventListener('mouseleave', later);
+    m.addEventListener('touchstart', pause, { passive: true }); m.addEventListener('touchend', later);
+    m.addEventListener('wheel', () => { pause(); later(); }, { passive: true });
+    m.addEventListener('scroll', () => { if (!down) wrap(); }, { passive: true });
+    m.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = m.scrollLeft; m.classList.add('is-drag'); });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; m.scrollLeft = sl - dx; wrap(); });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; m.classList.remove('is-drag'); later(); });
+    m.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    m.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+})();
+
+// ---------- FAQ: smooth open/close ----------
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq-x details').forEach((d) => {
+    const s = d.querySelector('summary');
+    s.addEventListener('click', (e) => {
+      if (reduce || d.dataset.anim) return;
+      e.preventDefault();
+      const start = d.offsetHeight;
+      d.dataset.anim = '1';
+      if (d.open) {
+        const end = s.offsetHeight + parseFloat(getComputedStyle(d).borderTopWidth) * 2;
+        const a = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' });
+        a.onfinish = () => { d.open = false; delete d.dataset.anim; };
+      } else {
+        d.style.height = start + 'px'; d.open = true;
+        const end = d.scrollHeight + 2; d.style.height = '';
+        const a = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
+        a.onfinish = () => { delete d.dataset.anim; };
+      }
+    });
+  });
+})();
+
+// ---------- Product gallery (studio + real photo) ----------
+(() => {
+  document.querySelectorAll('[data-pgal]').forEach((g) => {
+    const t = g.querySelector('.pgal__track'), btns = [...g.querySelectorAll('.pgal__thumbs button')];
+    btns.forEach((b, i) => b.addEventListener('click', () => t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' })));
+    t.addEventListener('scroll', () => { const i = Math.round(t.scrollLeft / t.clientWidth); btns.forEach((b, j) => b.setAttribute('aria-current', String(i === j))); }, { passive: true });
+  });
+})();
+
+// ---------- Reach map: start drawing when visible ----------
+(() => {
+  const m = document.querySelector('[data-reach]');
+  if (!m) return;
+  const svg = m.querySelector('svg');
+  try { svg.pauseAnimations(); } catch (e) {}
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { m.classList.add('is-in'); try { svg.setCurrentTime(0); svg.unpauseAnimations(); } catch (er) {} o.disconnect(); } }), { threshold: .3 }).observe(m);
 })();

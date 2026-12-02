@@ -4,6 +4,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { site, categories, products, faqs, gallery, ranges } from './src/data.mjs';
+const REAL = JSON.parse(readFileSync(new URL('./src/realphotos.json', import.meta.url)));
+const WMAP = JSON.parse(readFileSync(new URL('./src/worldmap.json', import.meta.url)));
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -89,6 +91,29 @@ const tile = (r, p) => `<li class="tile pcard" data-cat="${p.cat}">
 const typeList = (c) => `<ul class="types">
 ${c.types.map((t) => `        <li><span>${esc(t)}</span><a href="${waProduct(t)}">Ask for price</a></li>`).join('\n')}
       </ul>`;
+
+const reachBlock = (r) => {
+  const P = WMAP.pts, [bx, by] = P.bahadurgarh;
+  const IN = ['jammu', 'jaipur', 'ahmedabad', 'mumbai', 'bengaluru', 'chennai', 'kolkata', 'guwahati'];
+  const INTL = ['dubai', 'riyadh', 'kathmandu', 'dhaka', 'colombo', 'singapore', 'nairobi'];
+  const NAMES = { jammu: 'Jammu', jaipur: 'Jaipur', ahmedabad: 'Ahmedabad', mumbai: 'Mumbai', bengaluru: 'Bengaluru', chennai: 'Chennai', kolkata: 'Kolkata', guwahati: 'Guwahati', lucknow: 'Lucknow', dubai: 'Dubai', riyadh: 'Riyadh', kathmandu: 'Kathmandu', dhaka: 'Dhaka', colombo: 'Colombo', singapore: 'Singapore', nairobi: 'Nairobi', london: 'London' };
+  const arc = (k) => { const [x, y] = P[k]; const dx = x - bx, dy = y - by, d = Math.hypot(dx, dy); const lift = Math.min(160, d * 0.35); const mx = (bx + x) / 2 + (dy / d) * lift * 0.25, my = (by + y) / 2 - lift; return `M${bx} ${by} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}`; };
+  const POS = { jammu: 'l', jaipur: 'l', ahmedabad: 'l', mumbai: 'l', bengaluru: 'l', chennai: 'r', kolkata: 'b', guwahati: 'r', dubai: 'b', riyadh: 'b', kathmandu: 'b', dhaka: 'r', colombo: 'r', singapore: 'r', nairobi: 'r' };
+  const lab = (k, cls) => { const [x, y] = P[k]; const p = POS[k] || 'r'; const [tx, ty, an] = p === 'l' ? [x - 10, y + 5, 'end'] : p === 'r' ? [x + 10, y + 5, 'start'] : p === 't' ? [x, y - 12, 'middle'] : [x, y + 22, 'middle']; return `<text class="reach__lab ${cls}" x="${tx}" y="${ty}" text-anchor="${an}">${NAMES[k]}</text>`; };
+  const g = (list, cls, base) => list.map((k, i) => `<g class="reach__g ${cls}" style="--d:${(base + i * 0.14).toFixed(2)}s"><path class="reach__arc" pathLength="1" d="${arc(k)}"/><circle class="reach__pt" cx="${P[k][0]}" cy="${P[k][1]}" r="4"/>${lab(k, cls)}<circle class="reach__run" r="2.6"><animateMotion dur="${(2.6 + i * 0.23).toFixed(2)}s" begin="${(base + i * 0.14 + 1.2).toFixed(2)}s" repeatCount="indefinite" path="${arc(k)}"/></circle></g>`).join('');
+  return `<section class="sec reach" aria-labelledby="reach-title"><div class="wrap">
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Our reach</p><h2 id="reach-title">From Bahadurgarh to the world</h2><p>Every Sunstar scale starts in our Bahadurgarh workshop. We supply businesses across India, with dealers in Jammu and Rajasthan, and we are expanding into international markets.</p></header>
+  <div class="reach__map" data-reach>
+    <img src="${r}assets/worldmap.svg" alt="" width="${WMAP.W}" height="${WMAP.H}" loading="lazy" decoding="async">
+    <svg viewBox="0 0 ${WMAP.W} ${WMAP.H}" role="img" aria-label="Map showing Sunstar supply from Bahadurgarh to cities across India and international markets">
+      ${g(INTL, 'reach__g--intl', 1.1)}
+      ${g(IN, 'reach__g--in', 0.2)}
+      <g class="reach__home"><circle class="reach__ring" cx="${bx}" cy="${by}" r="10"/><circle class="reach__ring reach__ring--2" cx="${bx}" cy="${by}" r="10"/><circle class="reach__hq" cx="${bx}" cy="${by}" r="7"/><text class="reach__hql" x="${bx - 14}" y="${by - 12}" text-anchor="end">Bahadurgarh</text></g>
+    </svg>
+    <ul class="reach__legend"><li><i class="reach__k reach__k--hq"></i>Head office &amp; factory</li><li><i class="reach__k reach__k--in"></i>Supplied across India</li><li><i class="reach__k reach__k--intl"></i>International markets</li></ul>
+  </div>
+</div></section>`;
+};
 
 const faqBlock = (items) => `<section class="sec faq-x" aria-labelledby="faq-title">
   <div class="wrap faq-x__in">
@@ -256,7 +281,8 @@ ${preload}<link rel="stylesheet" href="${r}styles.css">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar__in">
   <p><span>${ic('cal', 'ic ic--xs')}Since ${site.founded}</span><span>${ic('pin', 'ic ic--xs')}Bahadurgarh, Haryana</span><span>${ic('phone', 'ic ic--xs')}<a href="${tel}">Call ${esc(site.phoneDisplay)}</a></span></p>
-  <a class="topbar__wa" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a>
+  <div class="topbar__r"><label class="lang notranslate" translate="no"><svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="sr-only">Language</span><select data-lang aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="ne">नेपाली</option></select></label>
+  <a class="topbar__wa" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a></div>
 </div></div>
 <header class="site-header">
   <div class="wrap">
@@ -327,6 +353,7 @@ ${body(r)}
   <button class="bot__launch" type="button" aria-expanded="false" aria-controls="bot-panel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg><span>Ask Sunstar</span></button>
   <section class="bot__panel" id="bot-panel" role="dialog" aria-label="Sunstar assistant" hidden>
     <header class="bot__head"><img src="${r}assets/sunstar-seal.webp" alt="" width="36" height="36"><div><strong>Sunstar assistant</strong><span>Replies on WhatsApp, usually the same day</span></div><button class="bot__close" type="button" aria-label="Close chat">×</button></header>
+    <div class="bot__direct"><a href="${waGeneral}" target="_blank" rel="noopener">${ic('wa', 'ic ic--xs')}Message us directly on WhatsApp</a><a href="${tel}">${ic('phone', 'ic ic--xs')}Call</a></div>
     <ol class="bot__log" aria-live="polite"></ol>
     <div class="bot__chips"></div>
     <form class="bot__form"><label class="sr-only" for="bot-in">Your answer</label><input id="bot-in" type="text" autocomplete="off" placeholder="Type your answer"><button type="submit" aria-label="Send">➤</button></form>
@@ -375,10 +402,10 @@ page({
 <section class="hero-x" aria-roledescription="carousel" aria-labelledby="hero-title">
   <div class="hero-x__track" data-carousel tabindex="0" aria-label="Featured">
     ${[
-      { bg: 'kissan', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions<br><em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['kissan-platform'], cta: [`${r}products/`, 'Explore Products'], h1: true },
-      { bg: 'ssp50', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales,<br><em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['ssp-50'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
-      { bg: 'sst30', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales<br><em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
-      { bg: 'crane', k: 'Crane scales • Hanging scales • Load cells', h: 'Heavy weighing,<br><em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, built for factories and godowns.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
+      { bg: 'kissan', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions<br><em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['kissan-platform'], read: [248.5, 1, 'kg'], cta: [`${r}products/`, 'Explore Products'], h1: true },
+      { bg: 'ssp50', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales,<br><em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['ssp-50'], read: [46.25, 2, 'kg'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
+      { bg: 'sst30', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales<br><em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30'], read: [12.345, 3, 'kg'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
+      { bg: 'crane', k: 'Crane scales • Hanging scales • Load cells', h: 'Heavy weighing,<br><em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, built for factories and godowns.', imgs: ['ss-cs1000'], read: [1850, 0, 'kg'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
     ].map((sl, i) => `<article class="hx" aria-roledescription="slide" aria-label="${i + 1} of 4">
       <img class="hx__bg" src="${r}assets/hero/${sl.bg}.webp" alt="" width="1600" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
       <div class="wrap hx__in">
@@ -388,7 +415,7 @@ page({
           <p class="hx__p">${esc(sl.p)}</p>
           <div class="hx__btns"><a class="btn btn--red btn--lg" href="${sl.cta[0]}">${sl.cta[1]}${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass btn--lg" href="${r}become-a-distributor/">${ic('users', 'ic ic--xs')}Become a Distributor</a></div>
         </div>
-        <div class="hx__media${sl.hang ? ' hx__media--hang' : ''}">${sl.imgs.map((sl2) => { const p = prodBy[sl2]; return `<img src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async"${i ? ' loading="lazy"' : ''}>`; }).join('')}</div>
+        <div class="hx__media${sl.hang ? ' hx__media--hang' : ''}">${sl.imgs.map((sl2) => { const p = prodBy[sl2]; return `<img src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async"${i ? ' loading="lazy"' : ''}>`; }).join('')}<div class="readout" aria-hidden="true" translate="no"><span class="readout__dot"></span><span class="readout__val" data-read="${sl.read[0]}" data-dec="${sl.read[1]}">${(0).toFixed(sl.read[1])}</span><span class="readout__u">${sl.read[2]}</span><span class="readout__flag">STABLE</span></div></div>
       </div>
     </article>`).join('\n    ')}
   </div>
@@ -417,6 +444,7 @@ page({
   </ul>
   <p class="sec__more"><a class="btn btn--line" href="${r}products/">See all ${products.length} models${ic('arrow', 'ic ic--xs')}</a></p>
 </div></section>
+${reachBlock(r)}
 
 <section class="sec sec--tint" aria-labelledby="clients-title"><div class="wrap">
   <header class="sec__head" data-reveal><p class="pill pill--light">${ic('shield', 'ic ic--xs')}Our clients</p><h2 id="clients-title">Our top clients</h2><p>Brands across steel, glass, food, footwear and pharma that buy from Sunstar and use our service.</p></header>
@@ -543,7 +571,7 @@ for (const p of products) {
     body: (r) => `
 <section class="plate plate--page ${PLATE_TONE[p.plate]}" aria-labelledby="p-title">
   <div class="wrap plate__in">
-    <figure class="plate__media">${shot(r, p, { sizes: '(max-width: 760px) 92vw, 55vw', lazy: false })}</figure>
+    ${p.img && REAL[p.img.file] ? `<div class="pgal" data-pgal><div class="pgal__track" tabindex="0" aria-label="${esc(p.name)} photos"><figure class="pgal__slide plate__media">${shot(r, p, { sizes: '(max-width: 760px) 92vw, 55vw', lazy: false })}</figure><figure class="pgal__slide pgal__slide--real"><img src="${r}assets/products/${p.img.file}-real.webp" srcset="${r}assets/products/${p.img.file}-real-640.webp 640w, ${r}assets/products/${p.img.file}-real.webp ${REAL[p.img.file][0]}w" sizes="(max-width: 760px) 92vw, 55vw" width="${REAL[p.img.file][0]}" height="${REAL[p.img.file][1]}" alt="${esc(p.name)}, real photo" loading="lazy" decoding="async"></figure></div><div class="pgal__thumbs"><button type="button" aria-label="Studio photo" aria-current="true"><img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="64" height="64"></button><button type="button" aria-label="Real photo"><img src="${r}assets/products/${p.img.file}-real-640.webp" alt="" width="64" height="64"></button></div></div>` : `<figure class="plate__media">${shot(r, p, { sizes: '(max-width: 760px) 92vw, 55vw', lazy: false })}</figure>`}
     <div class="plate__text">
       <p class="plate__cat">${esc(c.name)}</p>
       <h1 class="plate__name plate__name--page" id="p-title">${esc(p.name)}</h1>
@@ -800,12 +828,13 @@ ${pageHead({ h1: 'Become a Sunstar distributor', lede: 'Partner with an establis
 </div></section>
 <section class="sec sec--tint" id="apply"><div class="wrap contact">
   <div>
-    <h2 class="h2">Apply for dealership</h2>
-    <p class="seo-p">Fill this in and it opens WhatsApp with your details ready to send. Our team replies with dealer pricing and terms.</p>
+    <h2 class="h2">Dealership, distribution and samples</h2>
+    <p class="seo-p">Apply as a dealer or distributor, or ask for a sample unit to check quality first. Fill this in and it opens WhatsApp with your details ready to send. Our team replies with pricing and terms.</p>
     <dl class="contact__info"><dt>Existing dealers</dt><dd>Jammu, Rajasthan</dd><dt>Looking for partners in</dt><dd>South India, North East, and all other states</dd></dl>
   </div>
-  <form class="enquiry" data-wa="${site.whatsappNumber}" data-intro="Hi Sunstar, I want to become a dealer / distributor." novalidate>
+  <form class="enquiry" data-wa="${site.whatsappNumber}" data-intro="Hi Sunstar, dealer / distributor / sample enquiry." novalidate>
     <h2 class="h3">Your details</h2>
+    <fieldset class="seg"><legend>I want to</legend><label><input type="radio" name="type" value="Become a dealer" checked><span>Become a dealer</span></label><label><input type="radio" name="type" value="Become a distributor"><span>Become a distributor</span></label><label><input type="radio" name="type" value="Request a sample"><span>Request a sample</span></label></fieldset>
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Firm name<input name="firm" autocomplete="organization"></label>
     <label>City and state<input name="city" autocomplete="address-level2" required></label>
