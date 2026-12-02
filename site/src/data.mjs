@@ -8,7 +8,7 @@ export const site = {
   localAreas: ['Bahadurgarh', 'HSIIDC Industrial Estate, Bahadurgarh', 'Modern Industrial Estate (MIE), Bahadurgarh', 'Jhajjar', 'Rohtak', 'Sampla', 'Asaudha', 'Sonipat', 'Kharkhoda', 'Mundka', 'Tikri', 'Nangloi', 'Bawana', 'Najafgarh', 'West Delhi'],
   brand: 'Sunstar',
   domain: 'https://www.sunstarscales.com', // TODO: confirm www vs apex once DNS is set
-  tagline: 'Digital weighing scales, platform scales, weighbridges and load cells, made and serviced in Bahadurgarh, Haryana since 1996.',
+  tagline: 'Digital weighing scales, platform scales, crane scales and load cells, made and serviced in Bahadurgarh, Haryana since 1996.',
   founded: 1996,
   founder: 'Surender Kumar Dhayal', // Managing Director (TradeIndia / Justdial listing)
   phoneDisplay: '093553 49600',
@@ -89,20 +89,12 @@ export const categories = [
     uses: ['Jewellers', 'Silver traders', 'Laboratories', 'Pharmacies'],
   },
   {
-    slug: 'weighbridges', name: 'Weighbridges', short: 'Weighbridges',
-    plate: 'bg-charcoal', hero: null,
-    range: 'Truck scales',
-    intro: 'Electronic weighbridges for trucks and lorries: pit type, pitless, mobile and portable, supplied with indicator and load cells and installed on site.',
-    types: ['Pit type weighbridge', 'Pitless weighbridge', 'Mobile weighbridge', 'Portable weighbridge', 'Truck / lorry weighbridge'],
-    uses: ['Factories & plants', 'Mandis & cold storage', 'Mines & quarries', 'Logistics yards'],
-  },
-  {
     slug: 'load-cells', name: 'Load cells & indicators', short: 'Load cells',
     plate: 'bg-orange', hero: null,
     range: 'Sensors & displays',
-    intro: 'Replacement and OEM load cells, weighing indicators, motherboards and displays for weighbridges, platform scales, tanks, hoppers and machines. Most parts are available ex-stock.',
+    intro: 'Replacement and OEM load cells, weighing indicators, motherboards and displays for platform scales, tanks, hoppers and machines. Most parts are available ex-stock.',
     types: ['Compression load cell', 'S-type load cell', 'Shear beam load cell', 'Single point load cell', 'Weighing indicator', 'Motherboard (PCB) and display'],
-    uses: ['Weighbridge repair', 'Tank & silo weighing', 'Machine builders', 'Platform scale upgrades'],
+    uses: ['Scale repair', 'Tank & silo weighing', 'Machine builders', 'Platform scale upgrades'],
   },
   {
     slug: 'special-scales', name: 'Crane, hanging & special scales', short: 'Special',
@@ -116,9 +108,9 @@ export const categories = [
     slug: 'automation-instrumentation', name: 'Automation & instrumentation', short: 'Automation',
     plate: 'bg-soft', hero: null,
     range: 'Systems & spares',
-    intro: 'Weighbridge conversion kits with software, milk weighing systems, auto filling machines and tensile testing machines, plus load cells, motherboards and displays in stock.',
-    types: ['Weighbridge conversion kit with software', 'Milk weighing system', 'Auto filling machine', 'Tensile testing machine', 'Load cells, motherboards and displays (ex-stock)'],
-    uses: ['Weighbridge upgrades', 'Dairies & milk collection', 'Packing & filling lines', 'Quality testing labs'],
+    intro: 'Milk weighing systems, auto filling machines and tensile testing machines, plus load cells, motherboards and displays in stock.',
+    types: ['Milk weighing system', 'Auto filling machine', 'Tensile testing machine', 'Load cells, motherboards and displays (ex-stock)'],
+    uses: ['Dairies & milk collection', 'Packing & filling lines', 'Quality testing labs'],
   },
 ];
 
@@ -257,12 +249,11 @@ export const faqs = {
   ],
   local: [
     ['Where can I buy a weighing machine in Bahadurgarh?', 'At Sunstar Systems, 49, Main Road, Vivekanand Nagar, near Metro Pillar No. 804, Bahadurgarh. You can see the scales at the shop, or message us on WhatsApp for today’s price.'],
-    ['Do you install and repair weighing machines at factories in Bahadurgarh?', 'Yes. We install platform scales and weighbridges on site, and repair and calibrate weighing machines across Bahadurgarh, the HSIIDC and MIE industrial areas, Jhajjar, Rohtak and West Delhi.'],
+    ['Do you install and repair weighing machines at factories in Bahadurgarh?', 'Yes. We install platform scales on site, and repair and calibrate weighing machines across Bahadurgarh, the HSIIDC and MIE industrial areas, Jhajjar, Rohtak and West Delhi.'],
     ['What is the price of a weighing machine in Bahadurgarh?', 'It depends on capacity and model: a 30 kg tabletop scale costs far less than a 300 kg platform scale or a 5 tonne crane scale. Send the weight you need on WhatsApp and we reply with today’s price.'],
-    ['Do you make dharam kanta (weighbridges)?', 'Yes. We supply electronic weighbridges (dharam kanta) for trucks, pit type and pitless, with load cells and indicator, installed on site.'],
   ],
   repair: [
-    ['Do you repair all brands of weighing machines?', 'Yes. We repair digital and electronic weighing machines of all makes, including tabletop, platform, crane scales and weighbridges.'],
+    ['Do you repair all brands of weighing machines?', 'Yes. We repair digital and electronic weighing machines of all makes, including tabletop, platform and crane scales.'],
     ['How long does a weighing machine repair take?', 'Most tabletop and platform scale repairs are done in our Bahadurgarh workshop the same day or the next day, depending on the part needed.'],
     ['Do you calibrate weighing scales?', 'Yes. We calibrate weighing machines with standard test weights so the reading is correct.'],
     ['Do you have spare load cells and displays?', 'Yes. Load cells, motherboards (PCB), displays and adaptors are usually in stock.'],

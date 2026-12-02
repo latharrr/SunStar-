@@ -18,7 +18,7 @@ const jsonld = JSON.stringify({
   image: c.url + 'assets/og.jpg',
   telephone: c.phoneE164,
   foundingDate: String(c.founded),
-  description: 'Electronic weighing scales, weighbridges and load cells. Built, calibrated and serviced since 1996.',
+  description: 'Electronic weighing scales, crane scales and load cells. Built, calibrated and serviced since 1996.',
   address: { '@type': 'PostalAddress', streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postal, addressCountry: a.country },
 }).replace(/</g, '\\u003c');
 

@@ -130,7 +130,7 @@ const html = `<!doctype html>
     <aside class="custom">
       <div>
         <h3>Didn’t find the scale you need?</h3>
-        <p>We also supply weighbridges, load cells, jewellery and baby scales, and build to your capacity and platform size.</p>
+        <p>We also supply load cells, jewellery and baby scales, and build to your capacity and platform size.</p>
       </div>
       <a class="btn btn--blue" href="${wa('Hi Sunstar, I need a scale with this capacity / platform size: ')}">${icon.wa}Tell us your requirement</a>
     </aside>

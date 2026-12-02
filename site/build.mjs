@@ -150,7 +150,7 @@ const business = {
   telephone: site.phoneE164,
   foundingDate: String(site.founded),
   founder: { '@type': 'Person', name: site.founder },
-  description: 'Weighing machine manufacturer in Bahadurgarh, Haryana since 1996: electronic tabletop, price computing, platform and crane scales, weighbridges (dharam kanta), load cells, repair and calibration.',
+  description: 'Weighing machine manufacturer in Bahadurgarh, Haryana since 1996: electronic tabletop, price computing, platform and crane scales, load cells, repair and calibration.',
   slogan: 'A quality product',
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
@@ -160,9 +160,9 @@ const business = {
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.name + ', ' + addressLine)}`,
   areaServed: [...site.localAreas.map((n) => ({ '@type': 'Place', name: n })), { '@type': 'Country', name: 'India' }],
   contactPoint: { '@type': 'ContactPoint', telephone: site.phoneE164, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] },
-  knowsAbout: ['Weighing machines', 'Electronic weighing scales', 'Digital weighing scales', 'Platform scales', 'Crane scales', 'Weighbridges', 'Load cells', 'Weighing scale repair', 'Weighing scale calibration'],
+  knowsAbout: ['Weighing machines', 'Electronic weighing scales', 'Digital weighing scales', 'Platform scales', 'Crane scales', 'Load cells', 'Weighing scale repair', 'Weighing scale calibration'],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Weighing machines', itemListElement: categories.map((c) => ({ '@type': 'OfferCatalog', name: c.name, url: urlOf(`${c.slug}/`) })) },
-  makesOffer: ['Weighing machine repair', 'Weighing scale calibration', 'Weighbridge installation'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, areaServed: 'Bahadurgarh, Haryana' } })),
+  makesOffer: ['Weighing machine repair', 'Weighing scale calibration', 'Weighing scale installation'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, areaServed: 'Bahadurgarh, Haryana' } })),
   sameAs: site.profiles,
   ...(site.gstin ? { taxID: site.gstin } : {}),
 };
@@ -178,7 +178,6 @@ const itemListLd = (list) => ({ '@type': 'ItemList', itemListElement: list.map((
 // ---------- layout ----------
 const NAV = [
   ['products/', 'Products'],
-  ['weighbridges/', 'Weighbridges'],
   ['clients/', 'Clients'],
   ['about/', 'About'],
   ['contact/', 'Contact'],
@@ -214,7 +213,7 @@ const INDUSTRIES = [
   ['tabletop-scales', 'cart', 'Retail & Grocery', 'Accurate, easy weighing for kirana, supermarket and online grocery counters.', 'compact-tabletop'],
   ['price-computing-scales', 'sweets', 'Food & Sweets', 'Price computing scales for mithai, bakery and food processing and packing.', 'sst-30'],
   ['platform-scales', 'factory', 'Manufacturing & Warehousing', 'Durable platform scales for production, packing and inventory.', 'kissan-platform'],
-  ['special-scales', 'truck', 'Logistics & Heavy Weighing', 'Crane scales and weighbridges for bulk and industrial loads.', 'ss-cs1000'],
+  ['special-scales', 'truck', 'Logistics & Heavy Weighing', 'Crane and platform scales for bulk and industrial loads.', 'ss-cs1000'],
   ['jewellery-scales', 'gem', 'Jewellery & Labs', 'Precision balances for gold, silver, gems and samples.', 'ss-eb200'],
 ];
 
@@ -301,7 +300,7 @@ ${body(r)}
   <div class="cta-band__copy" data-reveal><p class="pill pill--dark">${ic('hand', 'ic ic--xs')}Grow with Sunstar</p><h2>Partner with an established weighing brand.</h2><p>Dealers already in Jammu and Rajasthan. We are adding partners in South India, the North East and every other state.</p>
   <div class="cta-band__btns"><a class="btn btn--red btn--lg" href="${r}become-a-distributor/">Apply for Dealership${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass btn--lg" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a></div></div>
   <ul class="cta-band__perks" data-stagger>
-    <li><span class="chip-ic chip-ic--glass">${ic('layers')}</span><span><strong>Full range</strong>Tabletop to weighbridge, one maker</span></li>
+    <li><span class="chip-ic chip-ic--glass">${ic('layers')}</span><span><strong>Full range</strong>Tabletop to crane scale, one maker</span></li>
     <li><span class="chip-ic chip-ic--glass">${ic('factory')}</span><span><strong>Direct from the manufacturer</strong>Made in Bahadurgarh since ${site.founded}</span></li>
     <li><span class="chip-ic chip-ic--glass">${ic('tools')}</span><span><strong>Spares &amp; service backup</strong>Load cells, PCBs and displays in stock</span></li>
   </ul>
@@ -310,7 +309,7 @@ ${body(r)}
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <p class="wordmark"><img class="seal" src="${r}assets/sunstar-seal.webp" alt="" width="44" height="44"><span class="wordmark__text"><img class="wordmark__logo" src="${r}assets/sunstar-wordmark-white.webp" alt="Sunstar Systems" width="600" height="142"><span class="wordmark__tag">Systems · Weighing Scale Manufacturer</span></span></p>
-      <p class="footer__note">Weighing machine manufacturer in Bahadurgarh, Haryana, since ${site.founded}. Weighing scales, weighbridges and load cells, dispatched across India.</p>
+      <p class="footer__note">Weighing machine manufacturer in Bahadurgarh, Haryana, since ${site.founded}. Weighing scales and load cells, dispatched across India.</p>
     </div>
     <div><h2>Quick links</h2><ul><li><a href="${r}products/">Products</a></li><li><a href="${r}clients/">Industries &amp; clients</a></li><li><a href="${r}manufacturing/">Manufacturing</a></li><li><a href="${r}about/">About</a></li><li><a href="${r}become-a-distributor/">Become a distributor</a></li><li><a href="${r}contact/">Contact</a></li><li><a href="${r}experience/">3D walkthrough</a></li></ul></div>
     <div><h2>Products</h2><ul>${categories.map((c) => `<li><a href="${r}${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
@@ -352,7 +351,6 @@ const CAT_TITLE = {
   'price-computing-scales': 'Price Computing Scale in Bahadurgarh | Sunstar',
   'platform-scales': 'Industrial Platform Scales in Bahadurgarh | Sunstar',
   'jewellery-scales': 'Jewellery Weighing Scale in Bahadurgarh | Sunstar',
-  weighbridges: 'Weighbridge (Dharam Kanta) in Bahadurgarh | Sunstar',
   'load-cells': 'Load Cells & Weighing Indicators, Bahadurgarh | Sunstar',
   'special-scales': 'Crane & Hanging Scales in Bahadurgarh | Sunstar',
   'automation-instrumentation': 'Weighing Automation & Instrumentation | Sunstar',
@@ -365,13 +363,13 @@ const PLATE_TONE = { 'bg-cream': 'tone-plain', 'bg-soft': 'tone-plain', 'bg-char
 const STRIP = [
   ['tabletop-scales', 'Tabletop', 'ss-30'], ['price-computing-scales', 'Price computing', 'sst-30'], ['platform-scales', 'Platform', 'ss-pf100'],
   ['special-scales', 'Crane', 'ss-cs1000'], ['jewellery-scales', 'Precision', null],
-  ['special-scales', 'Livestock', null], ['weighbridges', 'Weighbridges', null],
+  ['special-scales', 'Livestock', null],
 ];
 page({
   path: '',
   home: true,
   title: 'Weighing Machine Manufacturer in Bahadurgarh | Sunstar Systems',
-  desc: 'Weighing machine manufacturer in Bahadurgarh since 1996: tabletop, platform and crane scales, weighbridges, repair and calibration. Price on WhatsApp.',
+  desc: 'Weighing machine manufacturer in Bahadurgarh since 1996: tabletop, platform and crane scales, repair and calibration. Price on WhatsApp.',
   schema: [faqLd(faqs.common)],
   body: (r) => `
 <section class="hero-x" aria-roledescription="carousel" aria-labelledby="hero-title">
@@ -380,7 +378,7 @@ page({
       { bg: 'kissan', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions<br><em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['kissan-platform'], cta: [`${r}products/`, 'Explore Products'], h1: true },
       { bg: 'ssp50', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales,<br><em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['ssp-50'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
       { bg: 'sst30', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales<br><em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
-      { bg: 'crane', k: 'Crane scales • Weighbridges • Load cells', h: 'Heavy weighing,<br><em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, plus weighbridges installed on site.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
+      { bg: 'crane', k: 'Crane scales • Hanging scales • Load cells', h: 'Heavy weighing,<br><em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, built for factories and godowns.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
     ].map((sl, i) => `<article class="hx" aria-roledescription="slide" aria-label="${i + 1} of 4">
       <img class="hx__bg" src="${r}assets/hero/${sl.bg}.webp" alt="" width="1600" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
       <div class="wrap hx__in">
@@ -454,18 +452,23 @@ page({
   <ul class="gal" data-stagger>${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
 </div></section>
 
-${faqBlock(faqs.common)}`,
+${faqBlock(faqs.common)}
+<section class="band visit" aria-labelledby="visit-title"><div class="wrap">
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Visit us</p><h2 id="visit-title">Find us in Bahadurgarh</h2><p>${esc(addressLine)}</p></header>
+  <iframe class="map visit__map" title="Map to ${esc(site.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(site.name + ', ' + addressLine)}&amp;output=embed"></iframe>
+  <p class="sec__more"><a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(site.name + ', ' + addressLine)}" target="_blank" rel="noopener">Get directions${ic('arrow', 'ic ic--xs')}</a></p>
+</div></section>`,
 });
 
 // PRODUCTS INDEX
 page({
   path: 'products/',
   title: 'Weighing Machines & Scales, All Models | Sunstar Bahadurgarh',
-  desc: 'Tabletop, price computing, platform and jewellery scales, weighbridges, load cells and crane scales from Sunstar Systems. Get today’s price on WhatsApp.',
+  desc: 'Tabletop, price computing, platform and jewellery scales, load cells and crane scales from Sunstar Systems. Get today’s price on WhatsApp.',
   crumbs: [{ name: 'Products', path: 'products/' }],
   schema: [itemListLd(products)],
   body: (r) => `
-${pageHead({ h1: 'Weighing scales and weighbridges', lede: `${products.length} models in stock and ${categories.length} product families. Prices change with quantity and delivery, so ask on WhatsApp for today’s price.` })}
+${pageHead({ h1: 'Weighing scales', lede: `${products.length} models in stock and ${categories.length} product families. Prices change with quantity and delivery, so ask on WhatsApp for today’s price.` })}
 <section class="band band--flush catalogue">
   <div class="wrap">
     <div class="chips" role="group" aria-label="Filter by family">
@@ -576,7 +579,7 @@ ${closing()}`,
 page({
   path: 'clients/',
   title: 'Clients & Industries | Sunstar Weighing Machines',
-  desc: 'Weighing scales and weighbridges for brands, manufacturers, retailers and warehouses across India. Bulk orders with GST invoice.',
+  desc: 'Weighing scales for brands, manufacturers, retailers and warehouses across India. Bulk orders with GST invoice.',
   crumbs: [{ name: 'Clients', path: 'clients/' }],
   body: (r) => `
 ${pageHead({ h1: 'Clients and industries', lede: 'National brands, factories, warehouses and neighbourhood shops weigh on Sunstar. We supply single scales and bulk orders with a GST invoice.' })}
@@ -591,7 +594,7 @@ ${pageHead({ h1: 'Clients and industries', lede: 'National brands, factories, wa
     <ul class="ind">
       <li><h3>Manufacturing</h3><p>Platform scales, piece counting scales and load cells for production lines and stores.</p><a class="textlink" href="${r}platform-scales/">Platform scales</a></li>
       <li><h3>Grocery and retail</h3><p>Tabletop and price computing scales for counters and supermarkets.</p><a class="textlink" href="${r}price-computing-scales/">Price computing scales</a></li>
-      <li><h3>Warehousing and logistics</h3><p>Heavy-duty platform scales and weighbridges for dispatch and inbound.</p><a class="textlink" href="${r}weighbridges/">Weighbridges</a></li>
+      <li><h3>Warehousing and logistics</h3><p>Heavy-duty platform and crane scales for dispatch and inbound.</p><a class="textlink" href="${r}special-scales/">Crane scales</a></li>
       <li><h3>Jewellery</h3><p>Jewellery and precision scales for gold, silver and gems.</p><a class="textlink" href="${r}jewellery-scales/">Jewellery scales</a></li>
       <li><h3>Dairy and food</h3><p>Stainless scales for wash-down counters, milk weighing and kitchens.</p><a class="textlink" href="${r}tabletop-scales/">Tabletop scales</a></li>
       <li><h3>Healthcare</h3><p>Baby, personal and medical scales for clinics and hospitals.</p><a class="textlink" href="${r}special-scales/">Special scales</a></li>
@@ -615,7 +618,7 @@ page({
   desc: `Sunstar Systems has manufactured and serviced weighing scales in Bahadurgarh, Haryana since ${site.founded}. Managing Director ${site.founder}.`,
   crumbs: [{ name: 'About', path: 'about/' }],
   body: (r) => `
-${pageHead({ h1: 'About Sunstar Systems', lede: `Sunstar Systems started in Bahadurgarh in ${site.founded}. The idea has not changed: a scale should be accurate, last for years and be priced fairly. Today we supply digital weighing scales, platform scales, weighbridges and load cells to shops, factories and brands across India.` })}
+${pageHead({ h1: 'About Sunstar Systems', lede: `Sunstar Systems started in Bahadurgarh in ${site.founded}. The idea has not changed: a scale should be accurate, last for years and be priced fairly. Today we supply digital weighing scales, platform scales, crane scales and load cells to shops, factories and brands across India.` })}
 <section class="band band--flush">
   <div class="wrap about">
     <figure class="about__media tone-white">${shot(r, prodBy['steel-pan-tabletop'], { sizes: '(max-width: 760px) 80vw, 40vw' })}</figure>
@@ -634,8 +637,8 @@ ${pageHead({ h1: 'About Sunstar Systems', lede: `Sunstar Systems started in Baha
   <div class="wrap">
     <h2 class="h2">What we do</h2>
     <ul class="ind">
-      <li><h3>Manufacturing</h3><p>Tabletop, price computing, platform, jewellery and crane scales, weighbridges and load cells.</p></li>
-      <li><h3>Installation</h3><p>Platform scales and weighbridges set up and tested on site.</p></li>
+      <li><h3>Manufacturing</h3><p>Tabletop, price computing, platform, jewellery and crane scales and load cells.</p></li>
+      <li><h3>Installation</h3><p>Platform scales set up and tested on site.</p></li>
       <li><h3>Calibration</h3><p>Scales checked and calibrated so every reading is right.</p></li>
       <li><h3>Repair and parts</h3><p>Service for all makes, with load cells, indicators and spares in stock.</p></li>
     </ul>
@@ -749,7 +752,7 @@ page({
 ${pageHead({ h1: 'Become a Sunstar distributor', lede: 'Partner with an established weighing scale manufacturer. Sunstar already works with dealers in Jammu and Rajasthan, and is looking for partners in South India, the North East and other states.', cta: `<a class="btn btn--red" href="#apply">Apply for dealership</a><a class="btn btn--line" href="${tel}">Call ${esc(site.phoneDisplay)}</a>` })}
 <section class="sec sec--flush"><div class="wrap">
   <ul class="perks" data-stagger>
-    <li><span class="chip-ic">${ic('layers')}</span><h3>Full product range</h3><p>Tabletop, price computing, platform, crane and jewellery scales, weighbridges and load cells from one maker.</p></li>
+    <li><span class="chip-ic">${ic('layers')}</span><h3>Full product range</h3><p>Tabletop, price computing, platform, crane and jewellery scales and load cells from one maker.</p></li>
     <li><span class="chip-ic">${ic('factory')}</span><h3>Direct from the manufacturer</h3><p>Made and calibrated in Bahadurgarh since ${site.founded}, with GST invoices and dispatch to your city.</p></li>
     <li><span class="chip-ic">${ic('tools')}</span><h3>Spares and service backup</h3><p>Load cells, motherboards, displays and adaptors, plus repair support for your customers.</p></li>
     <li><span class="chip-ic">${ic('shield')}</span><h3>Brands that trust us</h3><p>Our clients include Surya Roshni, Parle-G, Aqualite, Relaxo and bigbasket.</p></li>
@@ -783,7 +786,7 @@ const napBlock = () => `<address class="nap"><strong>${esc(site.name)}</strong><
 page({
   path: 'weighing-machine-bahadurgarh/',
   title: 'Weighing Machine in Bahadurgarh | Sunstar Systems, Since 1996',
-  desc: clip(`Buy a weighing machine in Bahadurgarh from the manufacturer. Digital, platform, crane scales and weighbridges near Metro Pillar 804. Repair, calibration, same-day price on WhatsApp.`),
+  desc: clip(`Buy a weighing machine in Bahadurgarh from the manufacturer. Digital, platform and crane scales near Metro Pillar 804. Repair, calibration, same-day price on WhatsApp.`),
   crumbs: [{ name: 'Weighing machine in Bahadurgarh', path: 'weighing-machine-bahadurgarh/' }],
   schema: [faqLd(faqs.local)],
   body: (r) => `
@@ -791,13 +794,12 @@ ${pageHead({ h1: 'Weighing machine in Bahadurgarh', lede: `Sunstar Systems has m
 <section class="band band--flush"><div class="wrap seo-cols">
   <div>
     <h2 class="h3">Every kind of weight machine, from one Bahadurgarh shop</h2>
-    <p>Shops, factories and warehouses in Bahadurgarh buy from us because the scale is made, calibrated and serviced in the same place. Whether you call it a weighing machine, weight machine, electronic kanta, digital tarazu or dharam kanta, we make the right one for the job:</p>
+    <p>Shops, factories and warehouses in Bahadurgarh buy from us because the scale is made, calibrated and serviced in the same place. Whether you call it a weighing machine, weight machine, electronic kanta or digital tarazu, we make the right one for the job:</p>
     <ul class="seo-list">
       <li><a href="${r}tabletop-scales/">Tabletop weighing machines</a> for kirana, sweet and grocery counters, up to 30 kg</li>
       <li><a href="${r}price-computing-scales/">Price computing scales</a> with a customer pole display</li>
       <li><a href="${r}platform-scales/">Platform weighing machines</a> from 50 kg to 5 tonnes, including the Kissan model</li>
       <li><a href="${r}special-scales/">Crane and hanging scales</a> up to 5 tonnes</li>
-      <li><a href="${r}weighbridges/">Weighbridges (dharam kanta)</a> for trucks, installed on site</li>
       <li><a href="${r}jewellery-scales/">Jewellery and precision scales</a> for gold, silver and labs</li>
       <li><a href="${r}load-cells/">Load cells, indicators and spare parts</a>, usually in stock</li>
     </ul>
@@ -834,11 +836,11 @@ ${pageHead({ h1: 'Weighing machine manufacturer in Bahadurgarh, Haryana', lede: 
 <section class="band band--flush"><div class="wrap">
   <ul class="ind">
     <li><h3>Made in Bahadurgarh</h3><p>Every Sunstar scale is assembled, tested and calibrated in our own workshop before dispatch.</p></li>
-    <li><h3>Full range, one maker</h3><p>Tabletop, price computing, platform, crane, pocket and jewellery scales, weighbridges and load cells.</p></li>
+    <li><h3>Full range, one maker</h3><p>Tabletop, price computing, platform, crane, pocket and jewellery scales and load cells.</p></li>
     <li><h3>Built to your size</h3><p>Platform scales from 400 × 400 mm to 1500 × 1500 mm, with other sizes made to order.</p></li>
     <li><h3>Dealers and bulk buyers</h3><p>GST invoice, dispatch to several locations, and dealer pricing. Dealers already in Jammu and Rajasthan.</p></li>
     <li><h3>Service after sale</h3><p>Repair, calibration and spare parts for every scale we make, and for other brands too.</p></li>
-    <li><h3>Automation too</h3><p>Weighbridge conversion kits with software, milk weighing systems and auto filling machines.</p></li>
+    <li><h3>Automation too</h3><p>Milk weighing systems, auto filling machines and tensile testing machines.</p></li>
   </ul>
 </div></section>
 ${Object.values(ranges).map(rangeBlock).join('\n')}
@@ -852,7 +854,7 @@ ${closing()}`,
 page({
   path: 'weighing-machine-repair-bahadurgarh/',
   title: 'Weighing Machine Repair & Calibration in Bahadurgarh | Sunstar',
-  desc: clip('Weighing machine repair in Bahadurgarh for all brands: tabletop, platform, crane scales and weighbridges. Calibration, load cells, displays and PCBs in stock. Call or WhatsApp Sunstar.'),
+  desc: clip('Weighing machine repair in Bahadurgarh for all brands: tabletop, platform and crane scales. Calibration, load cells, displays and PCBs in stock. Call or WhatsApp Sunstar.'),
   crumbs: [{ name: 'Weighing machine repair', path: 'weighing-machine-repair-bahadurgarh/' }],
   schema: [faqLd(faqs.repair), { '@type': 'Service', name: 'Weighing machine repair and calibration', serviceType: 'Weighing scale repair', provider: { '@id': business['@id'] }, areaServed: site.localAreas.map((n) => ({ '@type': 'Place', name: n })), url: urlOf('weighing-machine-repair-bahadurgarh/') }],
   body: (r) => `
@@ -863,7 +865,6 @@ ${pageHead({ h1: 'Weighing machine repair and calibration in Bahadurgarh', lede:
     <li><h3>Wrong or unstable reading</h3><p>Load cell replacement, levelling and full recalibration with test weights.</p></li>
     <li><h3>Display and keypad</h3><p>Dead segments, faded displays and broken keys replaced.</p></li>
     <li><h3>Platform and crane scales</h3><p>Damaged platforms, frames, hooks and indicators repaired on site.</p></li>
-    <li><h3>Weighbridges</h3><p>Load cell, junction box and indicator faults, plus conversion kits with software.</p></li>
     <li><h3>Spare parts in stock</h3><p>Load cells, motherboards, displays and adaptors, ready the same day.</p></li>
   </ul>
 </div></section>
@@ -894,7 +895,7 @@ ${sitemap.map((p) => `  <url><loc>${urlOf(p)}</loc><lastmod>${new Date().toISOSt
 `);
 writeFileSync(join(DIST, 'llms.txt'), `# ${site.name}
 
-> Weighing machine manufacturer in Bahadurgarh, Haryana, India, since ${site.founded}. Electronic tabletop, price computing, platform, crane, pocket and jewellery scales, weighbridges (dharam kanta), load cells, repair and calibration. Dealers in Jammu and Rajasthan; dispatch across India.
+> Weighing machine manufacturer in Bahadurgarh, Haryana, India, since ${site.founded}. Electronic tabletop, price computing, platform, crane, pocket and jewellery scales, load cells, repair and calibration. Dealers in Jammu and Rajasthan; dispatch across India.
 
 - Address: ${addressLine}
 - Phone / WhatsApp: ${site.phoneDisplay}

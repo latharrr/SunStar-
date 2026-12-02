@@ -4,5 +4,12 @@
   "outputDirectory": "site/dist",
   "installCommand": "",
   "framework": null,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/weighbridges/",
+      "destination": "/products/",
+      "permanent": true
+    }
+  ]
 }
