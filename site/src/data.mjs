@@ -186,8 +186,8 @@ export const products = [
     img: { file: 'kissan-platform', w: 733, h: 950 }, plate: 'bg-charcoal',
     line: 'Compact diamond-plate platform with a handle, built for mandis, godowns and farm produce.',
     desc: 'The Kissan model is a compact platform scale with a black diamond-plate top, tubular handle frame and a bright green LED display. Adjustable feet keep it level on shop and godown floors.',
-    specs: [['Platform', 'MS diamond plate, black'], ['Frame', 'Tubular steel handle'], ['Display', 'Green LED'], ['Keys', 'M+, MR, Mode, Zero'], ['Feet', 'Adjustable']],
-    ask: ['Capacity', 'Platform size', 'Power & battery backup'],
+    specs: [['Capacity', '100 – 500 kg'], ['Platform', 'MS diamond plate, black'], ['Frame', 'Tubular steel handle'], ['Display', 'Green LED'], ['Keys', 'M+, MR, Mode, Zero'], ['Feet', 'Adjustable']],
+    ask: ['Platform size', 'Power & battery backup'],
   },
   {
     slug: 'ss-fs500', model: 'SS-FS500', wm: 'FS500', name: 'SS-FS500 Industrial Floor Scale', cat: 'platform-scales',

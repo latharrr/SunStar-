@@ -13,32 +13,33 @@ chips.forEach((c) => c.addEventListener('click', () => {
   tiles.forEach((t) => { t.hidden = c.dataset.filter !== 'all' && t.dataset.cat !== c.dataset.filter; });
 }));
 
-// Enquiry form -> WhatsApp (no data stored)
-const form = document.querySelector('.enquiry');
-if (form) form.addEventListener('submit', (e) => {
+// Enquiry / dealership forms -> WhatsApp (no data stored)
+document.querySelectorAll('form.enquiry').forEach((form) => form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const f = new FormData(form), name = form.elements.name;
-  if (!String(f.get('name')).trim()) { name.setAttribute('aria-invalid', 'true'); name.focus(); return; }
-  name.removeAttribute('aria-invalid');
-  const lines = ['Hi Sunstar, enquiry from the website.', `Name: ${f.get('name')}`];
-  if (f.get('city')) lines.push(`City: ${f.get('city')}`);
-  if (f.get('product')) lines.push(`Product: ${f.get('product')}`);
-  if (f.get('message')) lines.push(`Message: ${f.get('message')}`);
+  const req = [...form.querySelectorAll('[required]')].find((el) => !el.value.trim());
+  form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+  if (req) { req.setAttribute('aria-invalid', 'true'); req.focus(); return; }
+  const lines = [form.dataset.intro || 'Hi Sunstar, enquiry from the website.'];
+  [...form.elements].forEach((el) => {
+    if (!el.name || !el.value.trim()) return;
+    const label = el.dataset.label || (el.closest('label')?.firstChild?.textContent || el.name).trim();
+    lines.push(`${label}: ${el.value.trim()}`);
+  });
   const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
   let link = form.querySelector('.enquiry__link');
   if (!link) { link = document.createElement('a'); link.className = 'link-arrow enquiry__link'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open WhatsApp with your message'; form.appendChild(link); }
   link.href = url;
   const w = window.open(url, '_blank', 'noopener');
   if (!w) link.focus();
-});
+}));
 
 // Hero carousel: scroll-snap track, arrow buttons, dots, gentle autoplay that stops on interaction.
 (() => {
   const track = document.querySelector('[data-carousel]');
   if (!track) return;
-  const root = track.closest('.hero-c');
+  const root = track.closest('.hero-c, .hero-x');
   const slides = [...track.children];
-  const dots = [...root.querySelectorAll('.hero-c__dots button')];
+  const dots = [...root.querySelectorAll('.hero-c__dots button, .hx-dots button')];
   const idx = () => Math.round(track.scrollLeft / track.clientWidth);
   const go = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
   root.querySelector('[data-prev]').addEventListener('click', () => { stop(); go(idx() - 1); });
@@ -195,3 +196,10 @@ if (form) form.addEventListener('submit', (e) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
   form.addEventListener('submit', (e) => { e.preventDefault(); answer(input.value); });
 })();
+
+// "Get a Quote" opens the chat assistant when it is on the page (falls back to WhatsApp link).
+document.querySelectorAll('[data-open-bot]').forEach((a) => a.addEventListener('click', (e) => {
+  const launch = document.querySelector('.bot__launch');
+  if (!launch) return;
+  e.preventDefault(); launch.click();
+}));

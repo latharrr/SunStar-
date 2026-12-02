@@ -179,6 +179,40 @@ const NAV = [
   ['contact/', 'Contact'],
 ];
 
+
+// Line icons (24px, stroke = currentColor)
+const IC = {
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 4.5 9-4.5" opacity=".6"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.2 6.5l2.2 1.6M17.6 15.9l2.2 1.6M2.5 12h3M18.5 12h3M4.2 17.5l2.2-1.6M17.6 8.1l2.2-1.6"/><circle cx="12" cy="12" r="7"/>',
+  tools: '<path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-4.5-4.5 8-8 1.5-1.5Z" opacity=".0"/><path d="M15 4a4.5 4.5 0 0 0 5 6.5l-9.5 9.5a2.1 2.1 0 0 1-3-3L17 7.5A4.5 4.5 0 0 0 15 4Z"/><path d="m4 4 6 6M3 7l4-4"/>',
+  cart: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  sweets: '<circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/><circle cx="12" cy="8" r="4"/>',
+  factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3Z"/><path d="M7 17h2M12 17h2M17 17h1"/>',
+  truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  gem: '<path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18M9 4l3 16 3-16"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/><circle cx="12" cy="12" r="2.2"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  check: '<path d="M12 2.5 14.6 5l3.5-.3.6 3.5 2.8 2.1-1.6 3.1 1.1 3.4-3.4 1.1-1.5 3.2-3.2-1.3L9.6 21l-1.5-3.2-3.4-1.1 1.1-3.4-1.6-3.1 2.8-2.1.6-3.5 3.5.3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/>',
+  box: '<path d="m12 2.5 8.5 4.5v10L12 21.5 3.5 17V7Z"/><path d="m3.5 7 8.5 4.5L20.5 7M12 11.5v10"/>',
+  hand: '<path d="M2 12l4-4 4 2 3-2 5 4-2 2"/><path d="M6 8v6l5 5 2-1 2 1 3-3"/><path d="M10 15l2 2M12 13l2 2"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+  pin: '<path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2Z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+};
+const ic = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const INDUSTRIES = [
+  ['tabletop-scales', 'cart', 'Retail & Grocery', 'Accurate, easy weighing for kirana, supermarket and online grocery counters.', 'compact-tabletop'],
+  ['price-computing-scales', 'sweets', 'Food & Sweets', 'Price computing scales for mithai, bakery and food processing and packing.', 'sst-30'],
+  ['platform-scales', 'factory', 'Manufacturing & Warehousing', 'Durable platform scales for production, packing and inventory.', 'kissan-platform'],
+  ['special-scales', 'truck', 'Logistics & Heavy Weighing', 'Crane scales and weighbridges for bulk and industrial loads.', 'ss-cs1000'],
+  ['jewellery-scales', 'gem', 'Jewellery & Labs', 'Precision balances for gold, silver, gems and samples.', 'ss-eb200'],
+];
+
 const LOGO = readFileSync(join(ROOT, 'assets/sunstar-logo.svg'), 'utf8').replace('<svg ', '<svg class="logo-svg" aria-hidden="true" ');
 const sitemap = [];
 function page({ path, title, desc, body, schema = [], crumbs, home = false, ogImage = 'assets/og.jpg', preload = '', product = null }) {
@@ -196,7 +230,7 @@ function page({ path, title, desc, body, schema = [], crumbs, home = false, ogIm
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="IN-HR">
 <meta name="geo.placename" content="Bahadurgarh, Haryana">
-<meta name="theme-color" content="#F5F5F7">
+<meta name="theme-color" content="#0F1A3D">
 <link rel="icon" href="${r}assets/favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -209,22 +243,33 @@ function page({ path, title, desc, body, schema = [], crumbs, home = false, ogIm
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 ${preload}<link rel="stylesheet" href="${r}styles.css">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body${home ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap topbar__in">
+  <p><span>${ic('cal', 'ic ic--xs')}Since ${site.founded}</span><span>${ic('pin', 'ic ic--xs')}Bahadurgarh, Haryana</span><span>${ic('phone', 'ic ic--xs')}<a href="${tel}">Call ${esc(site.phoneDisplay)}</a></span></p>
+  <a class="topbar__wa" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a>
+</div></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="${r}" aria-label="${esc(site.name)}, home"><img class="seal" src="${r}assets/sunstar-seal.webp" alt="" width="38" height="38"><span class="wordmark__text"><img class="wordmark__logo" src="${r}assets/sunstar-wordmark.webp" alt="Sunstar Systems" width="600" height="142"><span class="wordmark__tag">Weighing Scale Manufacturer</span></span></a>
-    <button class="search-btn" type="button" aria-expanded="false" aria-controls="site-search" aria-label="Search products"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="wordmark" href="${r}" aria-label="${esc(site.name)}, home"><img class="seal" src="${r}assets/sunstar-seal.webp" alt="" width="40" height="40"><span class="wordmark__text"><img class="wordmark__logo" src="${r}assets/sunstar-wordmark-white.webp" alt="Sunstar Systems" width="600" height="142"><span class="wordmark__tag">Systems · Weighing Scale Manufacturer</span></span></a>
+    <button class="search-btn" type="button" aria-expanded="false" aria-controls="site-search" aria-label="Search products">${ic('spark').replace(IC.spark, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Primary">
       <ul>
-        ${NAV.map(([p, n]) => `<li><a href="${r}${p}"${path.startsWith(p) ? ' aria-current="page"' : ''}>${n}</a></li>`).join('\n        ')}
+        <li class="has-sub"><a href="${r}products/"${path.startsWith('products') || categories.some((c) => path.startsWith(c.slug)) ? ' aria-current="page"' : ''}>Products${ic('chev', 'ic ic--chev')}</a>
+          <ul class="sub">${categories.map((c) => `<li><a href="${r}${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="${r}products/">All products</a></li></ul></li>
+        <li class="has-sub"><a href="${r}clients/"${path.startsWith('clients') ? ' aria-current="page"' : ''}>Industries${ic('chev', 'ic ic--chev')}</a>
+          <ul class="sub">${INDUSTRIES.map(([sl, i, n]) => `<li><a href="${r}${sl}/">${ic(i, 'ic ic--xs')}${n}</a></li>`).join('')}<li><a href="${r}clients/">Clients &amp; industries</a></li></ul></li>
+        <li><a href="${r}manufacturing/"${path.startsWith('manufacturing') ? ' aria-current="page"' : ''}>Manufacturing</a></li>
+        <li><a href="${r}about/"${path.startsWith('about') ? ' aria-current="page"' : ''}>About</a></li>
+        <li><a href="${r}become-a-distributor/"${path.startsWith('become') ? ' aria-current="page"' : ''}>Become a Distributor</a></li>
+        <li><a href="${r}contact/"${path.startsWith('contact') ? ' aria-current="page"' : ''}>Contact</a></li>
       </ul>
-      <a class="btn btn--sm" href="${waGeneral}">WhatsApp</a>
+      <a class="btn btn--red btn--sm" href="${waGeneral}" data-open-bot>Get a Quote${ic('arrow', 'ic ic--xs')}</a>
     </nav>
   </div>
   <div class="search-panel" id="site-search" hidden>
@@ -246,26 +291,26 @@ ${crumbs ? crumbsHtml(r, crumbs) : ''}
 <main id="main">
 ${body(r)}
 </main>
+<section class="cta-band"><div class="wrap cta-band__in">
+  <div><p class="pill pill--dark">${ic('hand', 'ic ic--xs')}Grow with Sunstar</p><h2>Partner with an established weighing brand.</h2><p>Dealers already in Jammu and Rajasthan. Full product range, direct from the manufacturer, with spares and service backup.</p></div>
+  <div class="cta-band__btns"><a class="btn btn--red" href="${r}become-a-distributor/">Apply for Dealership${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a></div>
+</div></section>
 <footer class="site-footer">
   <div class="wrap footer__grid">
-    <div>
-      <p class="wordmark"><img class="seal" src="${r}assets/sunstar-seal.webp" alt="" width="38" height="38"><span class="wordmark__text"><img class="wordmark__logo" src="${r}assets/sunstar-wordmark.webp" alt="Sunstar Systems" width="600" height="142"><span class="wordmark__tag">Weighing Scale Manufacturer</span></span></p>
+    <div class="footer__brand">
+      <p class="wordmark"><img class="seal" src="${r}assets/sunstar-seal.webp" alt="" width="44" height="44"><span class="wordmark__text"><img class="wordmark__logo" src="${r}assets/sunstar-wordmark-white.webp" alt="Sunstar Systems" width="600" height="142"><span class="wordmark__tag">Systems · Weighing Scale Manufacturer</span></span></p>
       <p class="footer__note">Weighing machine manufacturer in Bahadurgarh, Haryana, since ${site.founded}. Weighing scales, weighbridges and load cells, dispatched across India.</p>
     </div>
-    <div>
-      <h2>Products</h2>
-      <ul>${categories.map((c) => `<li><a href="${r}${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul>
-    </div>
-    <div>
-      <h2>Sunstar</h2>
-      <ul><li><a href="${r}weighing-machine-bahadurgarh/">Weighing machine in Bahadurgarh</a></li><li><a href="${r}weighing-machine-manufacturer/">Weighing machine manufacturer</a></li><li><a href="${r}weighing-machine-repair-bahadurgarh/">Weighing machine repair</a></li><li><a href="${r}about/">About</a></li><li><a href="${r}clients/">Clients</a></li><li><a href="${r}pan-india-supply/">Supply across India</a></li><li><a href="${r}contact/">Contact</a></li><li><a href="${r}experience/">3D walkthrough</a></li></ul>
-    </div>
-    <div>
-      <h2>Visit</h2>
-      <address>${esc(a.street)}<br>${esc(a.city)}, ${esc(a.region)} ${esc(a.postal)}<br><a href="${tel}">${esc(site.phoneDisplay)}</a><br>${esc(site.hours)}</address>
-    </div>
+    <div><h2>Quick links</h2><ul><li><a href="${r}products/">Products</a></li><li><a href="${r}clients/">Industries &amp; clients</a></li><li><a href="${r}manufacturing/">Manufacturing</a></li><li><a href="${r}about/">About</a></li><li><a href="${r}become-a-distributor/">Become a distributor</a></li><li><a href="${r}contact/">Contact</a></li><li><a href="${r}experience/">3D walkthrough</a></li></ul></div>
+    <div><h2>Products</h2><ul>${categories.map((c) => `<li><a href="${r}${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></div>
+    <div><h2>Services</h2><ul><li><a href="${r}weighing-machine-bahadurgarh/">Weighing machine in Bahadurgarh</a></li><li><a href="${r}weighing-machine-manufacturer/">Weighing machine manufacturer</a></li><li><a href="${r}weighing-machine-repair-bahadurgarh/">Repair &amp; calibration</a></li><li><a href="${r}pan-india-supply/">Supply across India</a></li></ul></div>
   </div>
-  <div class="wrap footer__base"><span>GSTIN ${esc(site.gstin)}</span><span>© ${site.founded}–${year} ${esc(site.name)}</span></div>
+  <div class="wrap footer__contact">
+    <a href="${tel}"><span class="chip-ic">${ic('phone')}</span><span><strong>${esc(site.phoneDisplay)}</strong>Call, ${esc(site.hours)}</span></a>
+    <a href="${waGeneral}"><span class="chip-ic">${ic('wa')}</span><span><strong>WhatsApp</strong>Today’s price, same day</span></a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(site.name + ', ' + addressLine)}"><span class="chip-ic">${ic('pin')}</span><span><strong>${esc(a.street)}</strong>${esc(a.city)}, ${esc(a.region)} ${esc(a.postal)}</span></a>
+  </div>
+  <div class="wrap footer__base"><span>© ${site.founded}–${year} ${esc(site.name)}. All rights reserved.</span><span>GSTIN ${esc(site.gstin)}</span></div>
 </footer>
 <div class="bot" data-bot data-wa="${site.whatsappNumber}" data-tel="${tel}"${product ? ` data-product="${esc(product.name)}" data-product-cat="${product.cat}"` : ''}>
   <div class="bot__nudge" hidden><button class="bot__nudge-open" type="button"><img src="${r}assets/sunstar-seal.webp" alt="" width="32" height="32"><span><strong>How may I help you?</strong>Get today’s price in a few taps.</span></button><button class="bot__nudge-x" type="button" aria-label="Dismiss">×</button></div>
@@ -318,116 +363,88 @@ page({
   desc: 'Weighing machine manufacturer in Bahadurgarh since 1996: tabletop, platform and crane scales, weighbridges, repair and calibration. Price on WhatsApp.',
   schema: [faqLd(faqs.common)],
   body: (r) => `
-<section class="hero-c" aria-roledescription="carousel" aria-labelledby="hero-title">
-  <div class="hero-c__track" data-carousel tabindex="0" aria-label="Featured scales">
-    <article class="slide" aria-roledescription="slide" aria-label="1 of 3">
-      <div class="wrap slide__in">
-        <div class="slide__copy">
-          <img class="slide__seal" src="${r}assets/sunstar-seal.webp" alt="Sunstar, a quality product" width="640" height="640" fetchpriority="high">
-          <p class="slide__k">Since ${site.founded}, Bahadurgarh</p>
-          <h1 id="hero-title">Weighing machine manufacturer in Bahadurgarh</h1>
-          <p class="slide__lede">Tabletop, price computing, platform and crane scales, built and calibrated in our Bahadurgarh workshop.</p>
-          <a class="btn btn--red" href="${r}products/">See all products</a>
+<section class="hero-x" aria-roledescription="carousel" aria-labelledby="hero-title">
+  <div class="hero-x__track" data-carousel tabindex="0" aria-label="Featured">
+    ${[
+      { bg: 'shop-kissan-1', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions <em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['ss-pf100', 'stainless-tabletop'], cta: [`${r}products/`, 'Explore Products'], h1: true },
+      { bg: 'shop-platform-2', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales, <em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['kissan-platform'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
+      { bg: 'shop-kissan-2', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales that <em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30', 'jewellery-precision-scale'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
+      { bg: 'shop-platform-1', k: 'Crane scales • Weighbridges • Load cells', h: 'Heavy weighing, <em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, plus weighbridges installed on site.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
+    ].map((sl, i) => `<article class="hx" aria-roledescription="slide" aria-label="${i + 1} of 4">
+      <img class="hx__bg" src="${r}assets/gallery/${sl.bg}.webp" alt="" width="1000" height="1000"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
+      <div class="wrap hx__in">
+        <div class="hx__copy">
+          <p class="pill">${esc(sl.k)}</p>
+          <${sl.h1 ? 'h1 id="hero-title"' : 'h2'} class="hx__h">${sl.h}</${sl.h1 ? 'h1' : 'h2'}>
+          <p class="hx__p">${esc(sl.p)}</p>
+          <div class="hx__btns"><a class="btn btn--red btn--lg" href="${sl.cta[0]}">${sl.cta[1]}${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass btn--lg" href="${r}become-a-distributor/">${ic('users', 'ic ic--xs')}Become a Distributor</a></div>
         </div>
-        <div class="slide__media slide__media--duo">${(() => { const p = prodBy['stainless-tabletop']; return `<img class="slide__img" src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async">`; })()} ${(() => { const p = prodBy['sst-30']; return `<img class="slide__img slide__img--tall" src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async">`; })()}</div>
+        <div class="hx__media${sl.hang ? ' hx__media--hang' : ''}">${sl.imgs.map((sl2) => { const p = prodBy[sl2]; return `<img src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async"${i ? ' loading="lazy"' : ''}>`; }).join('')}</div>
       </div>
-    </article>
-    <article class="slide" aria-roledescription="slide" aria-label="2 of 3">
-      <div class="wrap slide__in">
-        <div class="slide__copy">
-          <p class="slide__k">SS-PF100</p>
-          <h2 class="slide__h">Platform Weighing Scale</h2>
-          <p class="slide__lede">600 × 600 mm diamond-plate platform, 100 to 300 kg, rechargeable battery.</p>
-          <a class="btn btn--red" href="${r}products/ss-pf100/">View the scale</a>
-        </div>
-        <div class="slide__media">${(() => { const p = prodBy['ss-pf100']; return `<img class="slide__img slide__img--tall" src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async">`; })()}</div>
-      </div>
-    </article>
-    <article class="slide" aria-roledescription="slide" aria-label="3 of 3">
-      <div class="wrap slide__in">
-        <div class="slide__copy">
-          <p class="slide__k">SS-CS1000</p>
-          <h2 class="slide__h">Crane scales up to 5 tonnes</h2>
-          <p class="slide__lede">Hook-mounted, bright green LED display and rechargeable battery, for factories and loading bays.</p>
-          <a class="btn btn--red" href="${r}products/ss-cs1000/">View the scale</a>
-        </div>
-        <div class="slide__media slide__media--hang">${(() => { const p = prodBy['ss-cs1000']; return `<img class="slide__img slide__img--hang" src="${r}assets/products/${p.img.file}.webp" alt="" width="${p.img.w}" height="${p.img.h}" decoding="async">`; })()}</div>
-      </div>
-    </article>
+    </article>`).join('\n    ')}
   </div>
-  <button class="hero-c__btn hero-c__btn--prev" type="button" aria-label="Previous slide" data-prev>‹</button>
-  <button class="hero-c__btn hero-c__btn--next" type="button" aria-label="Next slide" data-next>›</button>
-  <div class="hero-c__dots" role="tablist" aria-label="Choose slide"><button type="button" role="tab" aria-selected="true" aria-label="Slide 1"></button><button type="button" role="tab" aria-selected="false" aria-label="Slide 2"></button><button type="button" role="tab" aria-selected="false" aria-label="Slide 3"></button></div>
+  <button class="hx-btn hx-btn--prev" type="button" aria-label="Previous slide" data-prev>${ic('chev', 'ic')}</button>
+  <button class="hx-btn hx-btn--next" type="button" aria-label="Next slide" data-next>${ic('chev', 'ic')}</button>
+  <div class="hx-dots" role="tablist" aria-label="Choose slide">${[0, 1, 2, 3].map((i) => `<button type="button" role="tab" aria-selected="${!i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
 </section>
 
-<section class="intro-band"><div class="wrap">
-    <div class="intro">
-      <p>Since ${site.founded}, Sunstar Systems has manufactured tabletop, price computing, platform, floor and crane scales, weighbridges and load cells for sweet shops, pharmacies, footwear makers and national grocery brands. Every scale is calibrated in our Bahadurgarh workshop and comes with installation and service. We dispatch to every state, with dealers in Jammu and Rajasthan. Looking for a <a class="textlink" href="${r}weighing-machine-bahadurgarh/">weighing machine in Bahadurgarh</a> or <a class="textlink" href="${r}weighing-machine-repair-bahadurgarh/">weighing machine repair</a>? Visit the shop near Metro Pillar 804.</p>
-      <div class="intro__cta"><a class="btn" href="${waGeneral}">Get today’s price on WhatsApp</a><a class="textlink textlink--chev" href="${tel}">Call ${esc(site.phoneDisplay)}</a></div>
-    </div>
-  </div>
-</section>
+<section class="feats" aria-label="Why Sunstar"><div class="wrap"><ul class="feats__row">
+  <li>${ic('cal', 'ic ic--lg')}<p><strong>${year - site.founded}+ Years</strong>Experience</p></li>
+  <li>${ic('layers', 'ic ic--lg')}<p><strong>Multiple</strong>Weighing categories</p></li>
+  <li>${ic('gear', 'ic ic--lg')}<p><strong>Custom</strong>Configurations</p></li>
+  <li>${ic('tools', 'ic ic--lg')}<p><strong>Service &amp;</strong>Spare parts support</p></li>
+</ul></div></section>
 
-<section class="band band--tight industries" aria-labelledby="ind-title">
-  <div class="wrap">
-    <h2 id="ind-title" class="h2">Products by industry</h2>
-    <ul class="ind-cards">
-      ${[
-        ['tabletop-scales', 'compact-tabletop', 'Retail and grocery', 'Counter and tabletop scales for kirana stores, supermarkets and online grocery packing.'],
-        ['price-computing-scales', 'sst-30', 'Sweets and food shops', 'Price computing scales with a customer display, for mithai, dry fruit and bakery counters.'],
-        ['platform-scales', 'kissan-platform', 'Factories and warehouses', 'Platform and floor scales for production, stores and dispatch, from 100 kg to 2 tonnes.'],
-        ['special-scales', 'ss-cs1000', 'Heavy lifting', 'Crane scales up to 5 tonnes, plus weighbridges for trucks.'],
-      ].map(([slug, prod, h, d]) => { const p = prodBy[prod]; return `<li><a href="${r}${slug}/"><span class="ind-cards__img"><img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async"></span><span class="ind-cards__cap"><strong>${h}</strong><span>${d}</span><em>View scales</em></span></a></li>`; }).join('\n      ')}
-    </ul>
-  </div>
-</section>
+<section class="sec" aria-labelledby="range-title"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('layers', 'ic ic--xs')}Our products</p><h2 id="range-title">Explore our product range</h2><p>Made and calibrated in Bahadurgarh. Tap a range for models, specifications and today’s price.</p></header>
+  <ul class="range-cards">
+    ${[
+      ['tabletop-scales', 'stainless-tabletop', 'Tabletop Scale', 'Up to 30 kg'],
+      ['price-computing-scales', 'sst-30', 'Price Computing Scale', 'Up to 30 kg'],
+      ['platform-scales', 'ssp-50', 'Platform Scale', '50 – 500 kg'],
+      ['products/kissan-platform', 'kissan-platform', 'Kisan Platform Scale', '100 – 500 kg'],
+      ['products/ss-fs500', 'ss-fs500', 'Industrial Floor Scale', '1 – 5 tonnes'],
+      ['products/ss-cs1000', 'ss-cs1000', 'Crane Scale', '500 kg – 5 tonnes'],
+    ].map(([u, sl, n, cap]) => { const p = prodBy[sl]; return `<li><a href="${r}${u}/"><span class="range-cards__img">${p.img ? `<img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async">` : `<span class="range-cards__ph"><img src="${r}assets/sunstar-seal.webp" alt="" width="64" height="64" loading="lazy">Photo coming soon</span>`}</span><strong>${n}</strong><span class="range-cards__cap">${cap}</span><span class="range-cards__go">View specifications${ic('arrow', 'ic ic--xs')}</span></a></li>`; }).join('\n    ')}
+  </ul>
+  <p class="sec__more"><a class="btn btn--line" href="${r}products/">See all ${products.length} models${ic('arrow', 'ic ic--xs')}</a></p>
+</div></section>
 
-<section class="clients-band" aria-labelledby="clients-title">
-  <div class="wrap">
-    <h2 id="clients-title" class="clients-band__title">Our Top Clients</h2>
-    <div class="marq" data-marq><ul class="client-logos">${[0, 1].map((k) => site.clients.map((c) => `<li${k ? ' aria-hidden="true"' : ''}>${c.logo ? `<img src="${r}assets/clients/${c.logo}.webp" alt="${k ? '' : esc(c.name)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">` : `<span class="client-name">${esc(c.full || c.name)}</span>`}</li>`).join('')).join('')}</ul></div>
-  </div>
-</section>
+<section class="sec sec--tint" aria-labelledby="clients-title"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('shield', 'ic ic--xs')}Our clients</p><h2 id="clients-title">Our top clients</h2><p>Brands across steel, glass, food, footwear and pharma that buy from Sunstar and use our service.</p></header>
+  <div class="marq" data-marq><ul class="logo-cards">${[0, 1].map((k) => site.clients.map((c) => `<li${k ? ' aria-hidden="true"' : ''}><span class="logo-cards__img">${c.logo ? `<img src="${r}assets/clients/${c.logo}.webp" alt="${k ? '' : esc(c.name)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">` : `<span class="client-name">${esc(c.full || c.name)}</span>`}</span><span class="logo-cards__name">${esc(c.name)}</span></li>`).join('')).join('')}</ul></div>
+  <ul class="stats">
+    <li><strong>${site.founded}</strong>Founded in Bahadurgarh</li>
+    <li><strong>${site.clients.length}</strong>Top clients</li>
+    <li><strong>${categories.length}</strong>Product families</li>
+    <li><strong>${products.length}</strong>Models listed</li>
+  </ul>
+</div></section>
 
-<section class="band lineup" id="catalogue" aria-labelledby="products-title">
-  <div class="wrap">
-    <h2 id="products-title" class="display">Explore the line-up.</h2>
-    <div class="chips" role="group" aria-label="Filter by family">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">All products</button>
-      ${categories.filter((c) => products.some((p) => p.cat === c.slug)).map((c) => `<button class="chip" type="button" data-filter="${c.slug}" aria-pressed="false">${esc(c.short)}</button>`).join('\n      ')}
-    </div>
-    <ul class="grid">
-      ${products.map((p) => tile(r, p)).join('\n      ')}
-    </ul>
-    <p class="lineup__more">Also supplied to order: ${categories.filter((c) => !products.some((p) => p.cat === c.slug)).map((c) => `<a class="textlink" href="${r}${c.slug}/">${esc(c.name.toLowerCase())}</a>`).join(', ')}.</p>
-  </div>
-</section>
+<section class="sec" aria-labelledby="ind-title"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('factory', 'ic ic--xs')}Industries</p><h2 id="ind-title">Built around your industry</h2><p>The right scale for the counter, the shop floor and the loading bay.</p></header>
+  <ul class="ind-x">
+    ${INDUSTRIES.slice(0, 4).map(([sl, i, n, d, prod]) => { const p = prodBy[prod]; return `<li><a href="${r}${sl}/"><span class="ind-x__img"><img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async"></span><span class="ind-x__body"><span class="chip-ic">${ic(i)}</span><span><strong>${n}</strong>${d}</span></span></a></li>`; }).join('\n    ')}
+  </ul>
+</div></section>
 
-<section class="band why" aria-labelledby="why-title">
-  <div class="wrap">
-    <h2 id="why-title" class="display">Why buy from Sunstar.</h2>
-    <ul class="rail">
-      <li class="why-card"><p class="why-card__k">Price</p><h3>Today’s price on WhatsApp, the same day.</h3><p>Send the model or the weight you need. No forms, no waiting.</p></li>
-      <li class="why-card"><p class="why-card__k">Delivery</p><h3>Dispatched to every state.</h3><p>From Delhi NCR to South India and the North East, with dealers in Jammu and Rajasthan.</p></li>
-      <li class="why-card"><p class="why-card__k">Service</p><h3>Installation, calibration and repair.</h3><p>Spare load cells and indicators in stock. Service for all makes.</p></li>
-      <li class="why-card"><p class="why-card__k">Since ${site.founded}</p><h3>${year - site.founded} years in Bahadurgarh.</h3><p>One shop in Vivekanand Nagar, trusted by shops, factories and brands.</p></li>
-    </ul>
-  </div>
-</section>
+<section class="sec sec--tint" aria-labelledby="mfg-title"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('gear', 'ic ic--xs')}Our manufacturing</p><h2 id="mfg-title">Made in-house, checked before dispatch</h2><p>In-house fabrication, assembly and testing for reliable, consistent weighing.</p></header>
+  <ol class="process">
+    <li><span class="process__ic">${ic('spark', 'ic ic--lg')}</span><b>1</b><h3>Fabrication</h3><p>Platforms, frames and housings cut and welded to size, from 400 mm to 1500 mm.</p></li>
+    <li><span class="process__ic">${ic('chip', 'ic ic--lg')}</span><b>2</b><h3>Assembly</h3><p>Load cells, motherboards and displays fitted and wired in our workshop.</p></li>
+    <li><span class="process__ic">${ic('check', 'ic ic--lg')}</span><b>3</b><h3>Testing &amp; calibration</h3><p>Every scale is calibrated with test weights before it leaves.</p></li>
+    <li><span class="process__ic">${ic('box', 'ic ic--lg')}</span><b>4</b><h3>Dispatch</h3><p>Packed and sent to every state, or installed on site near Bahadurgarh.</p></li>
+  </ol>
+  <p class="sec__more"><a class="btn btn--line" href="${r}manufacturing/">Inside our manufacturing${ic('arrow', 'ic ic--xs')}</a></p>
+</div></section>
 
-<section class="band photos" aria-labelledby="photos-title">
-  <div class="wrap">
-    <h2 id="photos-title" class="display">Inside Sunstar.</h2>
-    <ul class="rail rail--photos">
-      ${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('\n      ')}
-    </ul>
-  </div>
-</section>
+<section class="sec" aria-labelledby="photos-title"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Inside Sunstar</p><h2 id="photos-title">From our Bahadurgarh shop floor</h2><p>Real photos of scales built, tested and ready to go.</p></header>
+  <ul class="gal">${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
+</div></section>
 
-
-
-${faqBlock(faqs.common)}
-${closing()}`,
+${faqBlock(faqs.common)}`,
 });
 
 // PRODUCTS INDEX
@@ -686,6 +703,67 @@ ${pageHead({ h1: 'Contact Sunstar' })}
 </section>`,
 });
 
+
+
+// ---------- manufacturing ----------
+page({
+  path: 'manufacturing/',
+  title: 'Weighing Scale Manufacturing in Bahadurgarh | Sunstar Systems',
+  desc: clip(`How Sunstar makes weighing scales in Bahadurgarh: fabrication, assembly, testing and calibration, dispatch. Platform sizes 400 to 1500 mm, made to order.`),
+  crumbs: [{ name: 'Manufacturing', path: 'manufacturing/' }],
+  body: (r) => `
+${pageHead({ h1: 'Our manufacturing', lede: `Since ${site.founded}, every Sunstar scale has been fabricated, assembled and calibrated in our Bahadurgarh workshop, then dispatched across India or installed on site.`, cta: `<a class="btn btn--red" href="${waGeneral}">Discuss a custom scale</a><a class="btn btn--line" href="${tel}">Call ${esc(site.phoneDisplay)}</a>` })}
+<section class="sec sec--flush"><div class="wrap">
+  <ol class="process">
+    <li><span class="process__ic">${ic('spark', 'ic ic--lg')}</span><b>1</b><h3>Fabrication</h3><p>Diamond-plate and stainless platforms, frames, pillars and housings cut and welded to size. 600 × 800 mm and above use MS checker plate by default.</p></li>
+    <li><span class="process__ic">${ic('chip', 'ic ic--lg')}</span><b>2</b><h3>Assembly</h3><p>Load cells, motherboards and displays fitted and wired. Platforms above 1200 mm get four load cells.</p></li>
+    <li><span class="process__ic">${ic('check', 'ic ic--lg')}</span><b>3</b><h3>Testing &amp; calibration</h3><p>Each scale is calibrated with standard test weights and checked across its range before it leaves.</p></li>
+    <li><span class="process__ic">${ic('box', 'ic ic--lg')}</span><b>4</b><h3>Dispatch &amp; installation</h3><p>Packed for transport to any state, or installed and levelled on site around Bahadurgarh and West Delhi.</p></li>
+  </ol>
+</div></section>
+<section class="sec sec--tint"><div class="wrap">
+  <header class="sec__head"><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Shop floor</p><h2>Built and tested here</h2></header>
+  <ul class="gal">${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
+</div></section>
+${Object.values(ranges).map(rangeBlock).join('\n')}
+${closing()}`,
+});
+
+// ---------- become a distributor ----------
+page({
+  path: 'become-a-distributor/',
+  title: 'Become a Weighing Scale Distributor | Sunstar Systems',
+  desc: clip('Become a Sunstar weighing scale dealer or distributor. Full range direct from the manufacturer in Bahadurgarh, with spares and service backup. Apply on WhatsApp.'),
+  crumbs: [{ name: 'Become a distributor', path: 'become-a-distributor/' }],
+  body: (r) => `
+${pageHead({ h1: 'Become a Sunstar distributor', lede: 'Partner with an established weighing scale manufacturer. Sunstar already works with dealers in Jammu and Rajasthan, and is looking for partners in South India, the North East and other states.', cta: `<a class="btn btn--red" href="#apply">Apply for dealership</a><a class="btn btn--line" href="${tel}">Call ${esc(site.phoneDisplay)}</a>` })}
+<section class="sec sec--flush"><div class="wrap">
+  <ul class="perks">
+    <li><span class="chip-ic">${ic('layers')}</span><h3>Full product range</h3><p>Tabletop, price computing, platform, crane and jewellery scales, weighbridges and load cells from one maker.</p></li>
+    <li><span class="chip-ic">${ic('factory')}</span><h3>Direct from the manufacturer</h3><p>Made and calibrated in Bahadurgarh since ${site.founded}, with GST invoices and dispatch to your city.</p></li>
+    <li><span class="chip-ic">${ic('tools')}</span><h3>Spares and service backup</h3><p>Load cells, motherboards, displays and adaptors, plus repair support for your customers.</p></li>
+    <li><span class="chip-ic">${ic('shield')}</span><h3>Brands that trust us</h3><p>Our clients include Surya Roshni, Parle-G, Aqualite, Relaxo and bigbasket.</p></li>
+  </ul>
+</div></section>
+<section class="sec sec--tint" id="apply"><div class="wrap contact">
+  <div>
+    <h2 class="h2">Apply for dealership</h2>
+    <p class="seo-p">Fill this in and it opens WhatsApp with your details ready to send. Our team replies with dealer pricing and terms.</p>
+    <dl class="contact__info"><dt>Existing dealers</dt><dd>Jammu, Rajasthan</dd><dt>Looking for partners in</dt><dd>South India, North East, and all other states</dd></dl>
+  </div>
+  <form class="enquiry" data-wa="${site.whatsappNumber}" data-intro="Hi Sunstar, I want to become a dealer / distributor." novalidate>
+    <h2 class="h3">Your details</h2>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Firm name<input name="firm" autocomplete="organization"></label>
+    <label>City and state<input name="city" autocomplete="address-level2" required></label>
+    <label>Current business<select name="business"><option value="">Choose one</option><option>Weighing scale dealer</option><option>Electronics / hardware shop</option><option>Industrial supplies</option><option>New business</option><option>Other</option></select></label>
+    <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label>Message<textarea name="message" rows="3" placeholder="Products you want to sell, expected monthly volume"></textarea></label>
+    <button class="btn btn--red" type="submit">Send on WhatsApp</button>
+    <p class="note">This opens WhatsApp with your message filled in. Nothing is stored on this website.</p>
+  </form>
+</div></section>`,
+});
 
 // ---------- local SEO landing pages ----------
 const areaList = () => `<ul class="pills">${site.localAreas.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
