@@ -615,13 +615,47 @@ ${closing()}`,
 page({
   path: 'about/',
   title: 'About Sunstar: Weighing Machine Manufacturer Since 1996',
-  desc: `Sunstar Systems has manufactured and serviced weighing scales in Bahadurgarh, Haryana since ${site.founded}. Managing Director ${site.founder}.`,
+  desc: `Sunstar Systems has manufactured and serviced weighing scales in Bahadurgarh, Haryana since ${site.founded}. Led by Managing Director ${site.founder}.`,
   crumbs: [{ name: 'About', path: 'about/' }],
   body: (r) => `
-${pageHead({ h1: 'About Sunstar Systems', lede: `Sunstar Systems started in Bahadurgarh in ${site.founded}. The idea has not changed: a scale should be accurate, last for years and be priced fairly. Today we supply digital weighing scales, platform scales, crane scales and load cells to shops, factories and brands across India.` })}
-<section class="band band--flush">
+${pageHead({ h1: 'About Sunstar Systems', lede: `A Bahadurgarh weighing machine manufacturer since ${site.founded}. We build, calibrate and service scales for shops, factories and brands across India.` })}
+<section class="band founder" aria-labelledby="founder-title">
+  <div class="wrap founder__grid">
+    <div class="founder__copy" data-reveal>
+      <p class="pill pill--dark">${ic('users', 'ic ic--xs')}Leadership</p>
+      <h2 id="founder-title">${esc(site.founder)}</h2>
+      <p class="founder__role">Managing Director, Sunstar Systems</p>
+      <p>${esc(site.founder)} has led Sunstar Systems from Bahadurgarh since ${site.founded}. What started as a local scale business is now a manufacturer supplying weighing machines to retailers, factories and well-known brands across India, with dealers in Jammu and Rajasthan.</p>
+      <p>His approach is simple and has not changed in ${new Date().getFullYear() - site.founded} years: a weighing machine is a tool people trust with their money, so it must read correctly every time. That is why every Sunstar scale is assembled, tested and calibrated in our own workshop before it leaves, and why the same team is there for service and spare parts years later.</p>
+      <p>He believes long-term relationships matter more than a single sale. Customers get an honest recommendation for the capacity they actually need, a fair price, and support long after the invoice.</p>
+      <ul class="founder__stats">
+        <li><strong>${site.founded}</strong><span>Started in Bahadurgarh</span></li>
+        <li><strong>${new Date().getFullYear() - site.founded}+</strong><span>Years in weighing</span></li>
+        <li><strong>All India</strong><span>Supply and dealer network</span></li>
+      </ul>
+    </div>
+    <figure class="founder__photo" data-reveal>
+      <img src="${r}assets/founder.webp" srcset="${r}assets/founder-560.webp 560w, ${r}assets/founder.webp 1000w" sizes="(max-width: 860px) 90vw, 46vw" width="1000" height="914" alt="${esc(site.founder)}, Managing Director of Sunstar Systems" loading="eager" decoding="async">
+    </figure>
+  </div>
+</section>
+<section class="band" aria-labelledby="values-title">
+  <div class="wrap">
+    <header class="sec__head" data-reveal><p class="pill pill--light">${ic('shield', 'ic ic--xs')}How we work</p><h2 id="values-title">The principles behind every scale</h2><p>Four ideas guide how Sunstar makes, sells and services weighing machines.</p></header>
+    <ul class="values" data-stagger>
+      <li><span class="chip-ic">${ic('check')}</span><h3>Accuracy first</h3><p>Every scale is calibrated with standard test weights before dispatch. A reading has to be right, not nearly right.</p></li>
+      <li><span class="chip-ic">${ic('layers')}</span><h3>Built to last</h3><p>Stainless steel pans, MS checker-plate platforms and sealed electronics made for Indian shops, mandis and factory floors.</p></li>
+      <li><span class="chip-ic">${ic('hand')}</span><h3>Honest advice, fair price</h3><p>We recommend the capacity and model you actually need, and share today's price openly on WhatsApp.</p></li>
+      <li><span class="chip-ic">${ic('tools')}</span><h3>Service after the sale</h3><p>Repairs, recalibration and spare parts from the same people who built your scale.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="band band--soft" aria-labelledby="facts-title">
   <div class="wrap about">
-    <figure class="about__media tone-white">${shot(r, prodBy['steel-pan-tabletop'], { sizes: '(max-width: 760px) 80vw, 40vw' })}</figure>
+    <div>
+      <h2 class="h2" id="facts-title">Company at a glance</h2>
+      <p class="about__lede">From a single shop near Metro Pillar 804 to a manufacturer trusted by brands such as Surya Roshni, Parle-G and Relaxo, Sunstar has grown by doing one thing well: weighing.</p>
+    </div>
     <table class="specs specs--facts">
       <tr><th scope="row">Established</th><td>${site.founded}</td></tr>
       <tr><th scope="row">Managing Director</th><td>${esc(site.founder)}</td></tr>
@@ -636,7 +670,7 @@ ${pageHead({ h1: 'About Sunstar Systems', lede: `Sunstar Systems started in Baha
 <section class="band">
   <div class="wrap">
     <h2 class="h2">What we do</h2>
-    <ul class="ind">
+    <ul class="ind ind--4">
       <li><h3>Manufacturing</h3><p>Tabletop, price computing, platform, jewellery and crane scales and load cells.</p></li>
       <li><h3>Installation</h3><p>Platform scales set up and tested on site.</p></li>
       <li><h3>Calibration</h3><p>Scales checked and calibrated so every reading is right.</p></li>
