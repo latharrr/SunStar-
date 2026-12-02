@@ -203,3 +203,37 @@ document.querySelectorAll('[data-open-bot]').forEach((a) => a.addEventListener('
   if (!launch) return;
   e.preventDefault(); launch.click();
 }));
+
+// ---------- Motion (reference: eprnexuss.com), all off under prefers-reduced-motion ----------
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if (reduce) { root.classList.add('no-motion'); return; }
+
+  // Scroll reveal: headings fade up, grids stagger their children
+  document.querySelectorAll('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 8))));
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    setTimeout(() => e.target.classList.add('is-done'), 1600);
+    e.target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  document.querySelectorAll('[data-reveal], [data-stagger]').forEach((el) => io.observe(el));
+
+  // Count-up for stat numbers (years count from 1950 so the number stays readable)
+  function count(el) {
+    const end = +el.dataset.count; const start = end > 1000 ? end - 30 : 0; const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // Hero: mark the visible slide so its background zooms and copy fades up
+  const track = document.querySelector('.hero-x__track');
+  if (track) {
+    const slides = [...track.children];
+    const mark = () => { const i = Math.round(track.scrollLeft / track.clientWidth); slides.forEach((s, j) => s.classList.toggle('is-active', i === j)); };
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+    mark();
+  }
+})();

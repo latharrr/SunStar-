@@ -90,10 +90,15 @@ const typeList = (c) => `<ul class="types">
 ${c.types.map((t) => `        <li><span>${esc(t)}</span><a href="${waProduct(t)}">Ask for price</a></li>`).join('\n')}
       </ul>`;
 
-const faqBlock = (items) => `<section class="band faq" aria-labelledby="faq-title">
-  <div class="wrap faq__in">
-    <h2 id="faq-title">Common questions</h2>
-    <div>${items.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('\n    ')}</div>
+const faqBlock = (items) => `<section class="sec faq-x" aria-labelledby="faq-title">
+  <div class="wrap faq-x__in">
+    <div class="faq-x__side" data-reveal>
+      <p class="pill pill--light">Questions</p>
+      <h2 id="faq-title">Common questions</h2>
+      <p>Straight answers about price, delivery and service. Anything else, ask us on WhatsApp.</p>
+      <div class="faq-x__card"><span class="chip-ic chip-ic--dark">${ic('wa')}</span><div><strong>Still have a question?</strong><span>We reply the same day.</span></div><a class="btn btn--red btn--sm" href="${waGeneral}">Ask on WhatsApp</a></div>
+    </div>
+    <div class="faq-x__list" data-stagger>${items.map(([q, ans], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}<span class="faq-x__pm" aria-hidden="true"></span></summary><p>${esc(ans)}</p></details>`).join('\n    ')}</div>
   </div>
 </section>`;
 
@@ -248,6 +253,7 @@ ${preload}<link rel="stylesheet" href="${r}styles.css">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body${home ? ' class="home"' : ''}>
+<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar__in">
   <p><span>${ic('cal', 'ic ic--xs')}Since ${site.founded}</span><span>${ic('pin', 'ic ic--xs')}Bahadurgarh, Haryana</span><span>${ic('phone', 'ic ic--xs')}<a href="${tel}">Call ${esc(site.phoneDisplay)}</a></span></p>
@@ -292,8 +298,13 @@ ${crumbs ? crumbsHtml(r, crumbs) : ''}
 ${body(r)}
 </main>
 <section class="cta-band"><div class="wrap cta-band__in">
-  <div><p class="pill pill--dark">${ic('hand', 'ic ic--xs')}Grow with Sunstar</p><h2>Partner with an established weighing brand.</h2><p>Dealers already in Jammu and Rajasthan. Full product range, direct from the manufacturer, with spares and service backup.</p></div>
-  <div class="cta-band__btns"><a class="btn btn--red" href="${r}become-a-distributor/">Apply for Dealership${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a></div>
+  <div class="cta-band__copy" data-reveal><p class="pill pill--dark">${ic('hand', 'ic ic--xs')}Grow with Sunstar</p><h2>Partner with an established weighing brand.</h2><p>Dealers already in Jammu and Rajasthan. We are adding partners in South India, the North East and every other state.</p>
+  <div class="cta-band__btns"><a class="btn btn--red btn--lg" href="${r}become-a-distributor/">Apply for Dealership${ic('arrow', 'ic ic--xs')}</a><a class="btn btn--glass btn--lg" href="${waGeneral}">${ic('wa', 'ic ic--xs')}WhatsApp us</a></div></div>
+  <ul class="cta-band__perks" data-stagger>
+    <li><span class="chip-ic chip-ic--glass">${ic('layers')}</span><span><strong>Full range</strong>Tabletop to weighbridge, one maker</span></li>
+    <li><span class="chip-ic chip-ic--glass">${ic('factory')}</span><span><strong>Direct from the manufacturer</strong>Made in Bahadurgarh since ${site.founded}</span></li>
+    <li><span class="chip-ic chip-ic--glass">${ic('tools')}</span><span><strong>Spares &amp; service backup</strong>Load cells, PCBs and displays in stock</span></li>
+  </ul>
 </div></section>
 <footer class="site-footer">
   <div class="wrap footer__grid">
@@ -366,12 +377,12 @@ page({
 <section class="hero-x" aria-roledescription="carousel" aria-labelledby="hero-title">
   <div class="hero-x__track" data-carousel tabindex="0" aria-label="Featured">
     ${[
-      { bg: 'shop-kissan-1', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions <em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['ss-pf100', 'stainless-tabletop'], cta: [`${r}products/`, 'Explore Products'], h1: true },
-      { bg: 'shop-platform-2', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales, <em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['kissan-platform'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
-      { bg: 'shop-kissan-2', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales that <em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30', 'jewellery-precision-scale'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
-      { bg: 'shop-platform-1', k: 'Crane scales • Weighbridges • Load cells', h: 'Heavy weighing, <em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, plus weighbridges installed on site.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
+      { bg: 'kissan', k: 'Since ' + site.founded + ' • Made in Bahadurgarh • Repair & calibration', h: 'Weighing solutions<br><em>built for business.</em>', p: 'Digital, platform and industrial weighing scales for retail, manufacturing and logistics.', imgs: ['kissan-platform'], cta: [`${r}products/`, 'Explore Products'], h1: true },
+      { bg: 'ssp50', k: 'SSP-50 to SSP-5000 • 400 mm to 1500 mm platforms', h: 'Industrial platform scales,<br><em>50 kg to 5 tonnes.</em>', p: 'Diamond-plate and stainless platforms, made to your size, calibrated before dispatch.', imgs: ['ssp-50'], cta: [`${r}platform-scales/`, 'View Platform Scales'] },
+      { bg: 'sst30', k: 'Price computing • Tabletop • Jewellery', h: 'Counter scales<br><em>shops trust.</em>', p: 'Price computing scales with pole display, tabletop scales up to 30 kg and precision balances.', imgs: ['sst-30'], cta: [`${r}price-computing-scales/`, 'View Counter Scales'] },
+      { bg: 'crane', k: 'Crane scales • Weighbridges • Load cells', h: 'Heavy weighing,<br><em>up to 5 tonnes.</em>', p: 'Hook-mounted crane scales with bright LED display, plus weighbridges installed on site.', imgs: ['ss-cs1000'], cta: [`${r}special-scales/`, 'View Crane Scales'], hang: true },
     ].map((sl, i) => `<article class="hx" aria-roledescription="slide" aria-label="${i + 1} of 4">
-      <img class="hx__bg" src="${r}assets/gallery/${sl.bg}.webp" alt="" width="1000" height="1000"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
+      <img class="hx__bg" src="${r}assets/hero/${sl.bg}.webp" alt="" width="1600" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">
       <div class="wrap hx__in">
         <div class="hx__copy">
           <p class="pill">${esc(sl.k)}</p>
@@ -388,16 +399,16 @@ page({
   <div class="hx-dots" role="tablist" aria-label="Choose slide">${[0, 1, 2, 3].map((i) => `<button type="button" role="tab" aria-selected="${!i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
 </section>
 
-<section class="feats" aria-label="Why Sunstar"><div class="wrap"><ul class="feats__row">
-  <li>${ic('cal', 'ic ic--lg')}<p><strong>${year - site.founded}+ Years</strong>Experience</p></li>
-  <li>${ic('layers', 'ic ic--lg')}<p><strong>Multiple</strong>Weighing categories</p></li>
-  <li>${ic('gear', 'ic ic--lg')}<p><strong>Custom</strong>Configurations</p></li>
-  <li>${ic('tools', 'ic ic--lg')}<p><strong>Service &amp;</strong>Spare parts support</p></li>
+<section class="feats" aria-label="Why Sunstar"><div class="wrap"><ul class="feats__row" data-stagger>
+  <li><span class="chip-ic">${ic('cal')}</span><p><strong>${year - site.founded}+ Years</strong>Experience</p></li>
+  <li><span class="chip-ic">${ic('layers')}</span><p><strong>Multiple</strong>Weighing categories</p></li>
+  <li><span class="chip-ic">${ic('gear')}</span><p><strong>Custom</strong>Configurations</p></li>
+  <li><span class="chip-ic">${ic('tools')}</span><p><strong>Service &amp;</strong>Spare parts support</p></li>
 </ul></div></section>
 
 <section class="sec" aria-labelledby="range-title"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('layers', 'ic ic--xs')}Our products</p><h2 id="range-title">Explore our product range</h2><p>Made and calibrated in Bahadurgarh. Tap a range for models, specifications and today’s price.</p></header>
-  <ul class="range-cards">
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('layers', 'ic ic--xs')}Our products</p><h2 id="range-title">Explore our product range</h2><p>Made and calibrated in Bahadurgarh. Tap a range for models, specifications and today’s price.</p></header>
+  <ul class="range-cards" data-stagger>
     ${[
       ['tabletop-scales', 'stainless-tabletop', 'Tabletop Scale', 'Up to 30 kg'],
       ['price-computing-scales', 'sst-30', 'Price Computing Scale', 'Up to 30 kg'],
@@ -411,26 +422,26 @@ page({
 </div></section>
 
 <section class="sec sec--tint" aria-labelledby="clients-title"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('shield', 'ic ic--xs')}Our clients</p><h2 id="clients-title">Our top clients</h2><p>Brands across steel, glass, food, footwear and pharma that buy from Sunstar and use our service.</p></header>
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('shield', 'ic ic--xs')}Our clients</p><h2 id="clients-title">Our top clients</h2><p>Brands across steel, glass, food, footwear and pharma that buy from Sunstar and use our service.</p></header>
   <div class="marq" data-marq><ul class="logo-cards">${[0, 1].map((k) => site.clients.map((c) => `<li${k ? ' aria-hidden="true"' : ''}><span class="logo-cards__img">${c.logo ? `<img src="${r}assets/clients/${c.logo}.webp" alt="${k ? '' : esc(c.name)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">` : `<span class="client-name">${esc(c.full || c.name)}</span>`}</span><span class="logo-cards__name">${esc(c.name)}</span></li>`).join('')).join('')}</ul></div>
-  <ul class="stats">
-    <li><strong>${site.founded}</strong>Founded in Bahadurgarh</li>
-    <li><strong>${site.clients.length}</strong>Top clients</li>
-    <li><strong>${categories.length}</strong>Product families</li>
-    <li><strong>${products.length}</strong>Models listed</li>
+  <ul class="stats" data-stagger>
+    <li><strong data-count="${site.founded}">${site.founded}</strong>Founded in Bahadurgarh</li>
+    <li><strong data-count="${site.clients.length}">${site.clients.length}</strong>Top clients</li>
+    <li><strong data-count="${categories.length}">${categories.length}</strong>Product families</li>
+    <li><strong data-count="${products.length}">${products.length}</strong>Models listed</li>
   </ul>
 </div></section>
 
 <section class="sec" aria-labelledby="ind-title"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('factory', 'ic ic--xs')}Industries</p><h2 id="ind-title">Built around your industry</h2><p>The right scale for the counter, the shop floor and the loading bay.</p></header>
-  <ul class="ind-x">
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('factory', 'ic ic--xs')}Industries</p><h2 id="ind-title">Built around your industry</h2><p>The right scale for the counter, the shop floor and the loading bay.</p></header>
+  <ul class="ind-x" data-stagger>
     ${INDUSTRIES.slice(0, 4).map(([sl, i, n, d, prod]) => { const p = prodBy[prod]; return `<li><a href="${r}${sl}/"><span class="ind-x__img"><img src="${r}assets/products/${p.img.file}-640.webp" alt="" width="${p.img.w}" height="${p.img.h}" loading="lazy" decoding="async"></span><span class="ind-x__body"><span class="chip-ic">${ic(i)}</span><span><strong>${n}</strong>${d}</span></span></a></li>`; }).join('\n    ')}
   </ul>
 </div></section>
 
 <section class="sec sec--tint" aria-labelledby="mfg-title"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('gear', 'ic ic--xs')}Our manufacturing</p><h2 id="mfg-title">Made in-house, checked before dispatch</h2><p>In-house fabrication, assembly and testing for reliable, consistent weighing.</p></header>
-  <ol class="process">
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('gear', 'ic ic--xs')}Our manufacturing</p><h2 id="mfg-title">Made in-house, checked before dispatch</h2><p>In-house fabrication, assembly and testing for reliable, consistent weighing.</p></header>
+  <ol class="process" data-stagger>
     <li><span class="process__ic">${ic('spark', 'ic ic--lg')}</span><b>1</b><h3>Fabrication</h3><p>Platforms, frames and housings cut and welded to size, from 400 mm to 1500 mm.</p></li>
     <li><span class="process__ic">${ic('chip', 'ic ic--lg')}</span><b>2</b><h3>Assembly</h3><p>Load cells, motherboards and displays fitted and wired in our workshop.</p></li>
     <li><span class="process__ic">${ic('check', 'ic ic--lg')}</span><b>3</b><h3>Testing &amp; calibration</h3><p>Every scale is calibrated with test weights before it leaves.</p></li>
@@ -440,8 +451,8 @@ page({
 </div></section>
 
 <section class="sec" aria-labelledby="photos-title"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Inside Sunstar</p><h2 id="photos-title">From our Bahadurgarh shop floor</h2><p>Real photos of scales built, tested and ready to go.</p></header>
-  <ul class="gal">${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Inside Sunstar</p><h2 id="photos-title">From our Bahadurgarh shop floor</h2><p>Real photos of scales built, tested and ready to go.</p></header>
+  <ul class="gal" data-stagger>${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
 </div></section>
 
 ${faqBlock(faqs.common)}`,
@@ -714,7 +725,7 @@ page({
   body: (r) => `
 ${pageHead({ h1: 'Our manufacturing', lede: `Since ${site.founded}, every Sunstar scale has been fabricated, assembled and calibrated in our Bahadurgarh workshop, then dispatched across India or installed on site.`, cta: `<a class="btn btn--red" href="${waGeneral}">Discuss a custom scale</a><a class="btn btn--line" href="${tel}">Call ${esc(site.phoneDisplay)}</a>` })}
 <section class="sec sec--flush"><div class="wrap">
-  <ol class="process">
+  <ol class="process" data-stagger>
     <li><span class="process__ic">${ic('spark', 'ic ic--lg')}</span><b>1</b><h3>Fabrication</h3><p>Diamond-plate and stainless platforms, frames, pillars and housings cut and welded to size. 600 × 800 mm and above use MS checker plate by default.</p></li>
     <li><span class="process__ic">${ic('chip', 'ic ic--lg')}</span><b>2</b><h3>Assembly</h3><p>Load cells, motherboards and displays fitted and wired. Platforms above 1200 mm get four load cells.</p></li>
     <li><span class="process__ic">${ic('check', 'ic ic--lg')}</span><b>3</b><h3>Testing &amp; calibration</h3><p>Each scale is calibrated with standard test weights and checked across its range before it leaves.</p></li>
@@ -722,8 +733,8 @@ ${pageHead({ h1: 'Our manufacturing', lede: `Since ${site.founded}, every Sunsta
   </ol>
 </div></section>
 <section class="sec sec--tint"><div class="wrap">
-  <header class="sec__head"><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Shop floor</p><h2>Built and tested here</h2></header>
-  <ul class="gal">${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
+  <header class="sec__head" data-reveal><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Shop floor</p><h2>Built and tested here</h2></header>
+  <ul class="gal" data-stagger>${gallery.map((g) => `<li><figure><img src="${r}assets/gallery/${g.file}.webp" width="1000" height="1000" alt="${esc(g.caption)}" loading="lazy" decoding="async"><figcaption>${esc(g.caption)}</figcaption></figure></li>`).join('')}</ul>
 </div></section>
 ${Object.values(ranges).map(rangeBlock).join('\n')}
 ${closing()}`,
@@ -738,7 +749,7 @@ page({
   body: (r) => `
 ${pageHead({ h1: 'Become a Sunstar distributor', lede: 'Partner with an established weighing scale manufacturer. Sunstar already works with dealers in Jammu and Rajasthan, and is looking for partners in South India, the North East and other states.', cta: `<a class="btn btn--red" href="#apply">Apply for dealership</a><a class="btn btn--line" href="${tel}">Call ${esc(site.phoneDisplay)}</a>` })}
 <section class="sec sec--flush"><div class="wrap">
-  <ul class="perks">
+  <ul class="perks" data-stagger>
     <li><span class="chip-ic">${ic('layers')}</span><h3>Full product range</h3><p>Tabletop, price computing, platform, crane and jewellery scales, weighbridges and load cells from one maker.</p></li>
     <li><span class="chip-ic">${ic('factory')}</span><h3>Direct from the manufacturer</h3><p>Made and calibrated in Bahadurgarh since ${site.founded}, with GST invoices and dispatch to your city.</p></li>
     <li><span class="chip-ic">${ic('tools')}</span><h3>Spares and service backup</h3><p>Load cells, motherboards, displays and adaptors, plus repair support for your customers.</p></li>
