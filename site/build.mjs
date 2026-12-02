@@ -219,7 +219,7 @@ const INDUSTRIES = [
 
 const LOGO = readFileSync(join(ROOT, 'assets/sunstar-logo.svg'), 'utf8').replace('<svg ', '<svg class="logo-svg" aria-hidden="true" ');
 const sitemap = [];
-function page({ path, title, desc, body, schema = [], crumbs, home = false, ogImage = 'assets/og.jpg', preload = '', product = null }) {
+function page({ path, title, desc, body, schema = [], crumbs, home = false, ogImage = 'assets/og.jpg', preload = '', product = null, showCrumbs = true }) {
   const depth = path ? path.split('/').filter(Boolean).length : 0;
   const r = '../'.repeat(depth);
   const graph = { '@context': 'https://schema.org', '@graph': [business, website, ...(crumbs ? [breadcrumbLd(crumbs)] : []), ...schema] };
@@ -292,7 +292,7 @@ ${preload}<link rel="stylesheet" href="${r}styles.css">
     </div>
   </div>
 </header>
-${crumbs ? crumbsHtml(r, crumbs) : ''}
+${crumbs && showCrumbs ? crumbsHtml(r, crumbs) : ''}
 <main id="main">
 ${body(r)}
 </main>
@@ -617,8 +617,9 @@ page({
   title: 'About Sunstar: Weighing Machine Manufacturer Since 1996',
   desc: `Sunstar Systems has manufactured and serviced weighing scales in Bahadurgarh, Haryana since ${site.founded}. Led by Managing Director ${site.founder}.`,
   crumbs: [{ name: 'About', path: 'about/' }],
+  showCrumbs: false,
   body: (r) => `
-${pageHead({ h1: 'About Sunstar Systems', lede: `A Bahadurgarh weighing machine manufacturer since ${site.founded}. We build, calibrate and service scales for shops, factories and brands across India.` })}
+<h1 class="sr-only">About Sunstar Systems</h1>
 <section class="band founder" aria-labelledby="founder-title">
   <div class="wrap founder__grid">
     <div class="founder__copy" data-reveal>
