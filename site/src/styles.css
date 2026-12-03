@@ -1215,3 +1215,10 @@ font[style] { background: none !important; box-shadow: none !important; }
   .reach__intl li { font-size: 13px; font-weight: 600; color: var(--ink-d); background: #fff; border: 1.5px solid var(--navy-x); border-radius: 999px; padding: 5px 12px; }
   .reach__legend { display: grid; grid-template-columns: 1fr; justify-items: start; gap: 8px; max-width: 260px; margin: 16px auto 0; }
 }
+@media (max-width: 760px) {
+  .reach__g--intl { display: none; }
+  .reach__map { aspect-ratio: 1 / .8; }
+  .reach__canvas { top: -6%; }
+  .reach__intl::before { content: "International orders"; flex-basis: 100%; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .reach__legend li:last-child { display: none; }
+}
