@@ -103,15 +103,16 @@ const reachBlock = (r) => {
   const g = (list, cls, base) => list.map((k, i) => `<g class="reach__g ${cls}" style="--d:${(base + i * 0.14).toFixed(2)}s"><path class="reach__arc" pathLength="1" d="${arc(k)}"/><circle class="reach__pt" cx="${P[k][0]}" cy="${P[k][1]}" r="4"/>${lab(k, cls)}<circle class="reach__run" r="2.6"><animateMotion dur="${(2.6 + i * 0.23).toFixed(2)}s" begin="${(base + i * 0.14 + 1.2).toFixed(2)}s" repeatCount="indefinite" path="${arc(k)}"/></circle></g>`).join('');
   return `<section class="sec reach" aria-labelledby="reach-title"><div class="wrap">
   <header class="sec__head" data-reveal><p class="pill pill--light">${ic('pin', 'ic ic--xs')}Our reach</p><h2 id="reach-title">From Bahadurgarh to the world</h2><p>Every Sunstar scale starts in our Bahadurgarh workshop. We supply businesses across India, with dealers in Jammu and Rajasthan, and have delivered orders abroad, including Uganda and South Africa.</p></header>
-  <div class="reach__map" data-reach>
+  <div class="reach__map" data-reach><div class="reach__canvas">
     <img src="${r}assets/worldmap.svg" alt="" width="${WMAP.W}" height="${WMAP.H}" loading="lazy" decoding="async">
     <svg viewBox="0 0 ${WMAP.W} ${WMAP.H}" role="img" aria-label="Map showing Sunstar supply from Bahadurgarh to cities across India and international markets">
       ${g(INTL, 'reach__g--intl', 1.1)}
       ${g(IN, 'reach__g--in', 0.2)}
       <g class="reach__home"><circle class="reach__ring" cx="${bx}" cy="${by}" r="10"/><circle class="reach__ring reach__ring--2" cx="${bx}" cy="${by}" r="10"/><circle class="reach__hq" cx="${bx}" cy="${by}" r="7"/><text class="reach__hql" x="${bx - 14}" y="${by - 12}" text-anchor="end">Bahadurgarh</text></g>
-    </svg>
-    <ul class="reach__legend"><li><i class="reach__k reach__k--hq"></i>Head office &amp; factory</li><li><i class="reach__k reach__k--in"></i>Supplied across India</li><li><i class="reach__k reach__k--intl"></i>International markets</li></ul>
+    </svg></div>
   </div>
+    <ul class="reach__intl" aria-label="International markets">${INTL.map((k) => `<li>${NAMES[k]}</li>`).join('')}</ul>
+    <ul class="reach__legend"><li><i class="reach__k reach__k--hq"></i>Head office &amp; factory</li><li><i class="reach__k reach__k--in"></i>Supplied across India</li><li><i class="reach__k reach__k--intl"></i>International markets</li></ul>
 </div></section>`;
 };
 

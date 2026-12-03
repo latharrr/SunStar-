@@ -1200,3 +1200,18 @@ font[style] { background: none !important; box-shadow: none !important; }
 .seg input:focus-visible + span { outline: 2px solid var(--red-x); outline-offset: 2px; }
 @media (max-width: 520px) { .seg { grid-template-columns: 1fr; } }
 .faq-x details { overflow: hidden; }
+/* reach map: mobile zoom on India */
+.reach__canvas { position: relative; }
+.reach__canvas > img { display: block; width: 100%; height: auto; opacity: .9; }
+.reach__canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reach__intl { display: none; }
+@media (max-width: 760px) {
+  .reach__map { margin: 0; overflow: hidden; aspect-ratio: 1 / .86; border-radius: 18px; background: #fff; border: 1px solid var(--hair); }
+  .reach__canvas { position: absolute; width: 190%; left: -70%; top: -2%; }
+  .reach__lab { font-size: 19px; }
+  .reach__hql { font-size: 22px; }
+  .reach__g--in .reach__arc { stroke-width: 2.6; }
+  .reach__intl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 16px 0 0; }
+  .reach__intl li { font-size: 13px; font-weight: 600; color: var(--ink-d); background: #fff; border: 1.5px solid var(--navy-x); border-radius: 999px; padding: 5px 12px; }
+  .reach__legend { display: grid; grid-template-columns: 1fr; justify-items: start; gap: 8px; max-width: 260px; margin: 16px auto 0; }
+}
